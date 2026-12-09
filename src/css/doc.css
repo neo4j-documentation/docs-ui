@@ -204,7 +204,8 @@ body {
   color: var(--link-font-color);
 }
 
-.doc code a {
+.doc code a,
+.doc code a:visited {
   color: inherit;
 }
 
