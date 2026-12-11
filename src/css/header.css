@@ -68,7 +68,7 @@ body {
   margin-right: 0;
 }
 
-@media screen and (max-width: 420px) {
+@media screen and (max-width: 26.25rem) {
   .navbar-brand .header-home {
     padding-left: 0.5rem;
     padding-right: 0.75rem;
@@ -206,7 +206,7 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
 html[style*="color-scheme: dark"] #theme-icon .theme-icon-dark { display: block; }
 html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none; }
 
-@media screen and (min-width: 1240px) {
+@media screen and (min-width: 77.5rem) {
   .navbar-dropdown {
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   }
@@ -217,7 +217,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   }
 }
 
-@media screen and (max-width: 1239px) {
+@media screen and (max-width: 77.4375rem) {
   .navbar-item .navbar-link {
     font-weight: bold;
     padding-left: 0;
@@ -236,7 +236,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   color: var(--navbar-dropdown_hover-link);
 }
 
-@media screen and (min-width: 1240px) {
+@media screen and (min-width: 77.5rem) {
   .navbar-dropdown .navbar-item {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -262,7 +262,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   display: flex;
 }
 
-@media screen and (max-width: 1239px) {
+@media screen and (max-width: 77.4375rem) {
   #navbar-tabs.navbar-tabs {
     display: flex;
     align-items: stretch;
@@ -394,13 +394,13 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
    here means the trigger lands in exactly the same spot "Get Started" occupied
    in the full tab row right at the 1239/1240px boundary - shrinking it there
    too would shift everything after it and undo that seamless handoff. */
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 37.4375rem) {
   .navbar-brand {
     width: auto;
   }
 }
 
-@media screen and (max-width: 359px) {
+@media screen and (max-width: 22.4375rem) {
   /* The dropdown normally hangs from the trigger's own left edge (position:
      absolute, positioned against #navbar-tabs) - fine when there's room to its
      right, but #navbar-tabs sits left-of-center in the header, not flush with
@@ -416,7 +416,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   }
 }
 
-@media screen and (min-width: 1240px) {
+@media screen and (min-width: 77.5rem) {
   .navbar,
   .navbar-tabs,
   .navbar-end {
@@ -581,7 +581,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   border-color: var(--navbar-kb-border);
 }
 
-@media screen and (min-width: 1240px) {
+@media screen and (min-width: 77.5rem) {
   .navbar-dropdown {
     margin-top: 0;
     border-radius: 4px;
@@ -601,7 +601,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   color: var(--palette-neutral-60);
 }
 
-@media screen and (min-width: 1240px) {
+@media screen and (min-width: 77.5rem) {
   .navbar-end > .navbar-item,
   .navbar-end .navbar-link {
     color: var(--navbar-font-color);
