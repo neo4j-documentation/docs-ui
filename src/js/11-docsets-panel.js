@@ -96,7 +96,11 @@
 
   var body = document.body
   var sitePath = body.dataset.sitePath || ''
-  var NAV_URL = sitePath + '/nav/docsets.json'
+  // docsets.json is at the docs root, and its urls are relative to it. That is not the site path for a docset
+  // that publishes below the docs root (docs-genai-plugin, at /docs/genai): data-docs-path is its path, and is only
+  // there then. local-manifest.json belongs to the site, so it stays on the site path.
+  var docsPath = body.dataset.docsPath || sitePath
+  var NAV_URL = docsPath + '/nav/docsets.json'
   var MANIFEST_URL = sitePath + '/local-manifest.json'
   var currentComponent = body.dataset.pageComponent || ''
   var currentVersion = body.dataset.pageVersion || ''
@@ -290,13 +294,13 @@
     return components
   }
 
-  // docsets.json URLs are publication URLs without the site-path prefix,
-  // e.g. "/cypher-manual/25/foo.html". Prefix sitePath if not already there.
+  // docsets.json URLs are publication URLs without the docs-root prefix,
+  // e.g. "/cypher-manual/25/foo.html". Prefix docsPath if not already there.
   function prefixSitePath (url) {
     if (!url) return ''
-    if (!sitePath) return url
-    if (url.indexOf(sitePath + '/') === 0) return url
-    return sitePath + url
+    if (!docsPath) return url
+    if (url.indexOf(docsPath + '/') === 0) return url
+    return docsPath + url
   }
 
   // Resolve a (component, version, rawUrl) tuple to the right href:

@@ -10,8 +10,9 @@
     data-page-tabs="{{lookup page.attributes 'tabs'}}"
     data-page-tabs-group="{{lookup page.attributes 'tabs-group'}}"
     data-no-local-manifest="{{lookup page.attributes 'no-local-manifest'}}"
-    data-ui-root-path="{{{uiRootPath}}}"
-    data-site-path="{{site-path site.url}}">
+    data-ui-root-path="{{{docs-root 'ui' page site uiRootPath}}}"
+    data-site-path="{{site-path site.url}}"{{#with (docs-root 'path' page site)}}
+    data-docs-path="{{this}}"{{/with}}>
 <script type="application/json" id="page-nav-data">{{{nav-data-json page.navigation}}}</script>
 {{> header}}
 {{> body}}

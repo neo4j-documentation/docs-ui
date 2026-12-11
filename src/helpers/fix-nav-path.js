@@ -7,7 +7,13 @@ module.exports = (url, page, { data: { root } }) => {
   // Falls back to '/docs' if the site URL isn't available.
   let sitePath = '/docs'
   try {
-    const siteUrl = root && root.site && root.site.url
+    // The nav urls are relative to the docs root. When the site.url has a suffix (/genai) the docs root is above it:
+    // it is the docs-url of the page then (see docs-root.js). Helpers are loaded on their own, so this is not shared.
+    const docsUrl = String((page && page.attributes && page.attributes['docs-url']) || '').replace(/\/+$/, '')
+    let siteUrl = root && root.site && root.site.url
+    try {
+      if (docsUrl && siteUrl && new URL(siteUrl).pathname.replace(/\/+$/, '').startsWith(new URL(docsUrl).pathname.replace(/\/+$/, '') + '/')) siteUrl = docsUrl
+    } catch (e) {}
     if (siteUrl) sitePath = new URL(siteUrl).pathname.replace(/\/$/, '') || '/docs'
   } catch (e) {}
 

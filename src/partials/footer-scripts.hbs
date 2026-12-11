@@ -4,7 +4,7 @@
 <script src="https://d3js.org/d3-timer.v1.min.js"></script>
 <script src="https://d3js.org/d3-force.v2.min.js"></script> --}}
 
-{{#with (assets-path page)}}
+{{#with (or page.attributes.cdn (docs-root 'ui' page site uiRootPath))}}
   
   {{#if (and (eq @root.page.attributes.theme "cheat-sheet") @root.page.attributes.publish)}}
   <script src="{{{@root.site.path}}}{{{@root.site.ui.url}}}/js/vendor/auth0.js"></script>

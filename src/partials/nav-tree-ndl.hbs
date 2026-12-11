@@ -9,7 +9,7 @@
 
     {{#if (or (eq (or this.module ../module) ../show) (ne @root.page.attributes.nav-tree 'module-only'))}}
     {{!-- {{#if (or this.items.length (eq this.pageTabs @root.page.attributes.tabs))}} --}}
-    <li class="nav-item{{#if (eq this.url @root.page.url)}} is-current-page{{/if}}"{{#with this.pageTabs}} data-tabs="{{this}}"{{/with}} data-module="{{or ../module this.module}}" data-depth="{{or ../level 0}}"{{#with this.asciidoc}} data-slug="{{this.attributes.page-slug}}"{{/with}}>
+    <li class="nav-item{{#if (eq this.url (docs-root 'page-url' @root.page @root.site))}} is-current-page{{/if}}"{{#with this.pageTabs}} data-tabs="{{this}}"{{/with}} data-module="{{or ../module this.module}}" data-depth="{{or ../level 0}}"{{#with this.asciidoc}} data-slug="{{this.attributes.page-slug}}"{{/with}}>
       {{#if this.content}}
       {{#if this.url}}
       <a class="sidebar-link{{#if this.items.length}} nav-item-toggle{{/if}}" href="

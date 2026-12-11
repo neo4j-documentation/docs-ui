@@ -41,7 +41,16 @@
   // rendered without site-path being stamped.
   var sitePath = body.dataset.sitePath || ''
 
-  var NAV_URL = sitePath + '/nav/tabs.json'
+  // A docset that publishes below the docs root (docs-genai-plugin, at /docs/genai) has a site path that ends with
+  // that, but tabs.json is at the docs root, and so is everything its urls point to: they are relative to the
+  // docs root. data-docs-path is the path of the docs root, and is only there when it is not the site path.
+  // siteSuffix is what the site path has more (/genai): the page url, which is relative to the site root, has it
+  // in front of it to be relative to the docs root as well, so the current page is found in the nav.
+  var docsPath = body.dataset.docsPath || sitePath
+  var siteSuffix = sitePath.indexOf(docsPath + '/') === 0 ? sitePath.slice(docsPath.length) : ''
+  pageContext.url = siteSuffix + pageContext.url
+
+  var NAV_URL = docsPath + '/nav/tabs.json'
   var MANIFEST_URL = sitePath + '/local-manifest.json'
 
   // local-manifest.json (optional). If `localNavOnly: true` is set there, the
@@ -365,7 +374,7 @@
 
   function fixNavPath (url) {
     if (!url) return ''
-    var siteParts = sitePath.split('/').filter(Boolean)
+    var siteParts = docsPath.split('/').filter(Boolean)
     var urlParts = url.split('/').filter(Boolean)
     var stripCount = 0
     for (var i = 0; i < Math.min(siteParts.length, urlParts.length); i++) {
