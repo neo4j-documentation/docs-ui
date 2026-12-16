@@ -434,7 +434,7 @@ body.docs .banner .paragraph {
   width: fit-content;
   padding: 0;
   margin: 1rem;
-  color: var(--color-white);
+  /* color: var(--colors-neutral-10); */
 }
 
 body.docs .banner .paragraph.description {
@@ -497,13 +497,13 @@ body.docs .banner .button a {
   /* margin-left: 24px; */
 }
 
-.banner .button:hover {
+/* .banner .button:hover {
   background: rgba(var(--banner-background-color));
   color: var(--colors-baltic-25);
-}
+} */
 
 .description2 {
-  color: var(--color-white);
+  color: var(--body-font-color);
   font-size: var(--doc-font-size--desktop);
   line-height: var(--doc-line-height);
   margin: var(--doc-margin);
