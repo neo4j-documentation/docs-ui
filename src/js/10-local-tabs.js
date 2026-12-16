@@ -76,14 +76,16 @@
 
   // tabs.json item.url is the page's pub.url (no site-path prefix), e.g.
   // "/operations-manual/install/index.html". Prefix with sitePath so the
-  // link resolves to the served URL.
-  function prefixSitePath (url) {
+  // link resolves to the served URL. A leading segment equal to a locally built
+  // component is that component, not the site path (docs-home: component "docs"
+  // under site path /docs), so it is kept.
+  function prefixSitePath (url, localComponents) {
     if (!url) return ''
     var siteParts = sitePath.split('/').filter(Boolean)
     var urlParts = url.split('/').filter(Boolean)
     var stripCount = 0
     for (var i = 0; i < Math.min(siteParts.length, urlParts.length); i++) {
-      if (urlParts[i] === siteParts[i]) stripCount++
+      if (urlParts[i] === siteParts[i] && !(i === 0 && localComponents && localComponents[urlParts[i]])) stripCount++
       else break
     }
     if (stripCount > 0) urlParts.splice(0, stripCount)
@@ -98,7 +100,7 @@
       if (!url) return
       li.classList.add('has-local-content')
       var a = li.querySelector('a')
-      if (a) a.setAttribute('href', prefixSitePath(url))
+      if (a) a.setAttribute('href', prefixSitePath(url, localComponents))
     })
   }
 })()
