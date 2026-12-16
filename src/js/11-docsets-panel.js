@@ -151,26 +151,6 @@
   // The list sits under a header row (Docset, which sorts it A-Z / Z-A, and Versions), stuck to
   // the top of the scrolling body. Sorting and grouping reorder the existing rows rather than
   // rebuilding them, so open dropdowns and focus survive.
-  // TEMPORARY: until docsets set page-docset-group themselves, a docset whose
-  // docsets.json `group` is empty is placed here by name. Delete once real groups arrive.
-  var PLACEHOLDER_GROUPS = {
-    'Get started': ['getting-started', 'aura', 'tutorials', 'desktop', 'browser', 'bloom-user-guide', 'data-importer'],
-    'Query and develop': ['cypher-manual', 'cypher-builder', 'query-api', 'http-api', 'bolt', 'status-codes', 'neo4j-glossary'],
-    'Drivers and APIs': ['java-manual', 'python-manual', 'javascript-manual', 'go-manual', 'dotnet-manual', 'java-reference'],
-    Operations: ['operations-manual', 'ops-manager', 'upgrade-migration-guide', 'kerberos-add-on', 'cdc', 'plugin', 'apoc',
-      'enterprise-studio'],
-    'Graph analytics': ['graph-data-science', 'graph-data-science-client',
-      'graph-intelligence-microsoft-fabric', 'snowflake-graph-analytics', 'gds-bigquery', 'virtual-graph'],
-    Integrations: ['kafka', 'kafka-streams', 'spark', 'data-ingestion-guide', 'dataflow-bigquery', 'dataflow-google-cloud', 'neo4j-aws-glue', 'mcp'],
-  }
-
-  function placeholderGroup (name) {
-    var found = ''
-    Object.keys(PLACEHOLDER_GROUPS).forEach(function (g) {
-      if (PLACEHOLDER_GROUPS[g].indexOf(name) !== -1) found = g
-    })
-    return found
-  }
 
   var OTHER_GROUP = 'Other'
 
@@ -182,9 +162,11 @@
     var ul = document.createElement('ul')
     ul.className = 'components'
     var groupOf = {}
+    var orderOf = {}
     var rows = names.map(function (name) {
       var row = renderComponent(name, components[name])
-      groupOf[name] = components[name].group || placeholderGroup(name) || OTHER_GROUP
+      groupOf[name] = components[name].group || OTHER_GROUP
+      orderOf[groupOf[name]] = Math.min(orderOf[groupOf[name]] === undefined ? Infinity : orderOf[groupOf[name]], components[name].groupOrder)
       row.dataset.name = name
       return row
     })
@@ -243,9 +225,10 @@
         ;(byGroup[g] || (byGroup[g] = [])).push(row)
       })
       // The sort direction applies to the docsets inside each group; the group headings
-      // themselves stay A-Z, with "Other" last.
+      // follow groupOrder (the order of the default groups in docsets.json), then A-Z, with
+      // "Other" last.
       var groupNames = Object.keys(byGroup).filter(function (g) { return g !== OTHER_GROUP }).sort(function (a, b) {
-        return a.toLowerCase().localeCompare(b.toLowerCase())
+        return (orderOf[a] - orderOf[b]) || a.toLowerCase().localeCompare(b.toLowerCase())
       })
       if (byGroup[OTHER_GROUP]) groupNames.push(OTHER_GROUP)
       groupNames.forEach(function (g) {
@@ -281,7 +264,7 @@
   }
 
   // Folds docsets.json ([{ name, title, versions: [{ version, latest, selectorText, url, pdf }] }])
-  // into a { component: { title, group, versions: { v: { latest, selectorText, url, pdf } } } } map.
+  // into a { component: { title, group, groupOrder, versions: { v: { latest, selectorText, url, pdf } } } } map.
   function collectComponents (docsets) {
     var components = {}
     docsets.forEach(function (docset) {
@@ -289,7 +272,14 @@
       ;(docset.versions || []).forEach(function (v) {
         versions[v.version || ''] = { latest: !!v.latest, selectorText: v.selectorText, url: v.url || null, pdf: v.pdf || null }
       })
-      components[docset.name] = { title: docset.title || docset.name, group: docset.group || '', versions: versions }
+      components[docset.name] = {
+        title: docset.title || docset.name,
+        group: docset.group || '',
+        // The place of the group among the default groups (docsets.json); a docset list that has none
+        // is ordered A-Z.
+        groupOrder: typeof docset.groupOrder === 'number' ? docset.groupOrder : Infinity,
+        versions: versions,
+      }
     })
     return components
   }
