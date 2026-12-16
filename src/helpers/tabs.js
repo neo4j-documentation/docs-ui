@@ -1,6 +1,6 @@
 'use strict'
 const TABS = [
-  { id: 'get-started', path: '/get-started/', title: 'Get Started' },
+  { id: 'get-started', path: '/', title: 'Get Started' },
   { id: 'administration', path: '/administration/', title: 'Administration' },
   { id: 'cypher', path: '/cypher/', title: 'Cypher' },
   { id: 'genai', path: '/genai/', title: 'GenAI & Analytics' },
