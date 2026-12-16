@@ -109,6 +109,19 @@
   text-decoration: none;
 }
 
+/* the raise an issue link looks like a breadcrumb, on the same line as them */
+.docs .edit-this-page {
+  align-self: flex-start;
+  font-size: var(--breadcrumbs-font-size);
+  line-height: var(--nav-line-height);
+  padding-top: 2rem;
+}
+
+.docs .toolbar .edit-this-page a {
+  color: var(--breadcrumbs-color);
+  text-decoration: none;
+}
+
 .docs h1 {
   margin: 0;
   /* flex: 0 0 100%; */
