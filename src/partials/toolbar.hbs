@@ -4,7 +4,9 @@
     {{!-- {{#unless page.attributes.tabOverview}} --}}
     {{> breadcrumbs}}
     {{!-- {{/unless}} --}}
-    {{!-- {{> edit-this-page-link}} --}}
+    {{#unless @root.page.home}}
+    {{> edit-this-page-link}}
+    {{/unless}}
     {{!-- {{/unless}} --}}
     {{!-- {{> search}} --}}
     {{!-- {{> theme-selector}} --}}
