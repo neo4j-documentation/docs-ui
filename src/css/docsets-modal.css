@@ -424,6 +424,13 @@
   display: none;
 }
 
+/* With the name hidden, nothing takes the spare room of an entry that has a fixed width (the select
+   box and the open list), so the links would sit at its left. Take that room with the HTML link's
+   margin instead, so HTML and PDF stay at the right as in the entries that have a version. */
+.docsets-modal__body .version-entry > .version-name:empty + a {
+  margin-left: auto;
+}
+
 /* HTML and PDF links share one hover style: a rounded background, no underline. (In the
    dropdown list nav.css already gives .version-selector this background; the PDF link
    has no such class, so it is set here for both.) */
