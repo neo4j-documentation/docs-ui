@@ -184,7 +184,7 @@ body.docs .doc .flex-column {
 }
 
 body.docs .doc > .sect-header > h1.page:first-child {
-  margin: var(--docs-spacer) 0;
+  margin: var(--docs-ndl-spacer) 0;
   line-height: 1;
 }
 
@@ -219,7 +219,7 @@ body.docs.explainer .sectionbody {
 }
 
 body.docs .widget .sectionbody {
-  background: rgba(var(--colors-neutral-10));
+  background: var(--panel-background);
   border-radius: 1rem;
   border: none;
   padding: 1rem;
@@ -235,7 +235,7 @@ body.docs .widget.lists .sectionbody {
 }
 
 body.docs .widget.banner .sectionbody {
-  background: rgba(var(--colors-baltic-60));
+  /* background: rgba(var(--colors-baltic-60)); */
   background-repeat: no-repeat;
   background-position: right;
   background-size: contain;
@@ -401,7 +401,7 @@ body.docs.hub .sect1:not(.banner),
 body.docs.explainer .sect1 {
   display: flex;
   flex-wrap: wrap;
-  margin-top: var(--docs-spacer);
+  margin-top: var(--docs-ndl-spacer);
 }
 
 body.docs .paragraph.caption {
@@ -513,6 +513,10 @@ body.docs .banner .button a {
 
 /* highlights */
 
+body.docs .highlights {
+  background: var(--panel-background);
+}
+
 body.docs .highlights .sectionbody > div {
   flex: 0 1 50%;
   justify-content: center;
@@ -599,6 +603,7 @@ body.docs .sect2 {
 body.docs .cards .sectionbody > div.sect2 {
   flex: 0 1 32%;
   border: 1px solid var(--card-border-color);
+  background: var(--panel-background);
   /* margin-right: 1rem; */
 }
 
@@ -623,7 +628,6 @@ body.docs .lists .sect2 {
   gap: 8px;
   /* min-width: 30%; */
   padding: 24px;
-  background: var(--color-white);
   line-height: 2rem;
 }
 
@@ -659,6 +663,17 @@ body.docs .cards .sectionbody > div.sect2.labs:not(.selectable) {
 body.docs .header-label-container > div.labels {
   display: inline-flex;
   margin-left: auto;
+}
+
+body.docs .widget:not(.video) {
+  border: 1px solid var(--default-border-color);
+  border-radius: 1rem;
+}
+
+body.docs .widget:not(.video):hover {
+  transition: 0.1s linear;
+  box-shadow: 0 1px 2px 0 light-dark(rgba(26, 27, 29, 0.18), rgba(229, 228, 227, 0.18));
+  cursor: default;
 }
 
 body.docs .cards .sect2 > a {
@@ -738,6 +753,10 @@ body.docs .widget.highlights:nth-of-type(odd) .icon {
 /* body.docs .widget.highlights:nth-of-type(even) .openblock {
   margin-right:40px;
 } */
+
+body.docs .icon img {
+  background: transparent;
+}
 
 body.docs body.docs .cards .sect2 .icon img {
   width: 4rem;
