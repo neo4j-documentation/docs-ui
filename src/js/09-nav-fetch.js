@@ -337,6 +337,13 @@
       }
     })
 
+    var headersPerKey = new Map()
+    trueHeaders.forEach(function (item) {
+      if (!item.componentHeader) return
+      var key = item.component + '::' + item.componentVersion
+      headersPerKey.set(key, (headersPerKey.get(key) || 0) + 1)
+    })
+
     var byTabIndex = new Map()
     trueHeaders.forEach(function (item) {
       // Compared by componentVersion, not object identity - see nav-aggregate.js's
@@ -345,8 +352,9 @@
       var selected = item.docsetGroup && selectedGroupVersions.get(item.component)
       if (selected && selected.componentVersion !== item.componentVersion) return
 
+      // Only a docset with a single header takes its overview items - see nav-aggregate.js.
       var key = item.component + '::' + item.componentVersion
-      if (item.componentHeader && overviewsByComponent.has(key)) {
+      if (item.componentHeader && overviewsByComponent.has(key) && headersPerKey.get(key) === 1) {
         item.items = overviewsByComponent.get(key).concat(item.items || [])
       }
 

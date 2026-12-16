@@ -44,6 +44,13 @@ module.exports = (nav, tabNav, pageGroup, pageVersion) => {
       }
     })
 
+    const headersPerKey = new Map()
+    headerItems.forEach((item) => {
+      if (!item.componentHeader) return
+      const key = `${item.component}::${item.componentVersion}`
+      headersPerKey.set(key, (headersPerKey.get(key) || 0) + 1)
+    })
+
     headerItems.forEach((item) => {
       // For grouped items, only show the selected version - compared by componentVersion,
       // not object identity. page-tabs-promote-all can split one component+version into
@@ -53,8 +60,12 @@ module.exports = (nav, tabNav, pageGroup, pageVersion) => {
       const selected = item.docsetGroup && selectedGroupVersions.get(item.component)
       if (selected && selected.componentVersion !== item.componentVersion) return
 
-      if (item.componentHeader && overviewsByComponent.has(`${item.component}::${item.componentVersion}`)) {
-        item.items = [...overviewsByComponent.get(`${item.component}::${item.componentVersion}`), ...(item.items || [])]
+      // Only a docset with a single header takes its overview items. page-tabs-promote-all can split a
+      // component+version into several sibling headers; copying the overview page into each made its url
+      // "contained" in all of them, so contains-url opened every one of them on the overview page.
+      const overviewKey = `${item.component}::${item.componentVersion}`
+      if (item.componentHeader && overviewsByComponent.has(overviewKey) && headersPerKey.get(overviewKey) === 1) {
+        item.items = [...overviewsByComponent.get(overviewKey), ...(item.items || [])]
       }
       const tabIndex = item.tabIndex || 0
       if (!tabIndexMap.has(tabIndex)) tabIndexMap.set(tabIndex, [])
