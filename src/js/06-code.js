@@ -127,6 +127,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var originalTitle = div.parentNode.querySelector('.title')
 
+    // Nothing to show in the header (no copy button, language or title), so skip it
+    // rather than leaving an empty bar that the code block is pulled up into.
+    if (!addCopyButton && (!language || language === 'none') && !originalTitle) return
+
     // if (!originalTitle)  return
 
     listingBlock.classList.add('has-header')
