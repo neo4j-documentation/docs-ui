@@ -72,6 +72,18 @@ Unless you add `role=nocopy`:
 Don't copy me!
 ----
 
+This also applies to a block with no language, which gets no header at all:
+
+[role=nocopy]
+----
+No language, and don't copy me!
+----
+
+[source, role=nocopy]
+----
+Also no language, and don't copy me!
+----
+
 == Reference lines (Callouts)
 
 You can add number bubbles to reference specific lines by appending `<n>` to a line. It is advised to put them behind a line comment for the language the code is in.
