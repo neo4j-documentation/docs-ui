@@ -24,13 +24,24 @@
 }
 
 .docs div.category-tabs ul li {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.docs div.category-tabs ul li.is-active {
-  box-shadow: inset 0 -2px 0 var(--color-docs);
+/* Active-tab indicator: a bar flush with the bottom of the header, spanning the
+   full tab, with only its top corners rounded (a box-shadow can't do that). */
+.docs div.category-tabs ul li.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.25rem;
+  background: currentColor; /* the tab's text colour, so bar and title always match */
+  border-radius: 0.25rem 0.25rem 0 0;
+  pointer-events: none;
 }
 
 .docs div.category-tabs ul li.has-local-content a::after {
@@ -51,8 +62,12 @@
   white-space: nowrap;
 }
 
-.docs div.category-tabs ul li.is-active a {
+.docs div.category-tabs ul li.is-active {
   color: var(--color-docs);
+}
+
+.docs div.category-tabs ul li.is-active a {
+  color: inherit;
 }
 
 /* Same hover as the left nav in light mode; in dark mode its teal tint is too
