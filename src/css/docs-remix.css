@@ -45,12 +45,18 @@
 .docs div.category-tabs ul li a {
   padding: 0.25rem;
   border-radius: 0.5rem;
-  color: var(--color-docs);
+  color: var(--navbar-font-color);
   white-space: nowrap;
 }
 
+.docs div.category-tabs ul li.is-active a {
+  color: var(--color-docs);
+}
+
+/* Same hover as the left nav in light mode; in dark mode its teal tint is too
+   faint on the navbar, so use a lighter solid neutral there. */
 .docs div.category-tabs ul li a:hover {
-  background-color: var(--toc-hover-background-color);
+  background-color: light-dark(var(--theme-light-color-primary-hover-weak), var(--theme-dark-color-neutral-bg-strong));
 }
 
 .docs .doc {
