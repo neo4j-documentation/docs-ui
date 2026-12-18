@@ -9,7 +9,9 @@
   flex: 1;
   align-items: stretch;
   height: stretch;
-  padding: 0 0 0 1rem;
+  /* 0.75rem + the tab link's 0.5rem side padding = the 1.25rem text inset the
+     mobile trigger in header.css lines up with. */
+  padding: 0 0 0 0.75rem;
 }
 
 .docs div.category-tabs ul {
@@ -43,7 +45,7 @@
 }
 
 .docs div.category-tabs ul li a {
-  padding: 0.25rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 0.5rem;
   color: var(--navbar-font-color);
   white-space: nowrap;

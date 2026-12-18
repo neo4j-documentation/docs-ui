@@ -289,8 +289,8 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
        actually ellipsing down. */
     min-width: 0;
     max-width: 100%;
-    /* Matches the first tab's own left inset exactly (.category-tabs's 1rem
-       padding-left + the tab <a>'s own 0.25rem padding, in docs-remix.css) so the
+    /* Matches the first tab's own left inset exactly (.category-tabs's 0.75rem
+       padding-left + the tab <a>'s own 0.5rem side padding, in docs-remix.css) so the
        label lands in precisely the same spot "Get Started" occupies in the full
        tab row - crossing the breakpoint doesn't visually shift anything. */
     padding: 0 1rem 0 1.25rem;
