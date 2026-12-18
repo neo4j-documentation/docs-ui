@@ -55,8 +55,8 @@
           </div>
         </div> --}}
 
-        <div class="navbar-item has-dropdown is-hoverable docs">
-          <a class="navbar-link" href="/docs/">Docs</a>
+        <div class="navbar-item has-dropdown is-hoverable docs{{#if (or (eq page.attributes.theme "docs") (eq page.attributes.theme "cheat-sheet"))}} is-current{{/if}}">
+          <a class="navbar-link" href="/docs/"{{#if (or (eq page.attributes.theme "docs") (eq page.attributes.theme "cheat-sheet"))}} aria-current="page"{{/if}}>Docs</a>
           <div class="navbar-dropdown">
             <div class="navbar-item project">
               <span class="project-name">Neo4j DBMS</span>
@@ -153,8 +153,8 @@
             </div>
           </div>
         </div>
-        <div class="navbar-item has-dropdown is-hoverable labs">
-          <a class="navbar-link" href="/labs/">Labs</a>
+        <div class="navbar-item has-dropdown is-hoverable labs{{#if (eq page.attributes.theme "labs")}} is-current{{/if}}">
+          <a class="navbar-link" href="/labs/"{{#if (eq page.attributes.theme "labs")}} aria-current="page"{{/if}}>Labs</a>
           <div class="navbar-dropdown">
             <div class="navbar-item project">
               <a class="project-name" href="/labs/genai-ecosystem/">GenAI Ecosystem</a>
@@ -236,8 +236,8 @@
             </div>
           </div>
         </div>
-        <div class="navbar-item has-dropdown is-hoverable developer">
-          <a class="navbar-link" href="https://graphacademy.neo4j.com/?ref=docs-nav">GraphAcademy</a>
+        <div class="navbar-item has-dropdown is-hoverable developer{{#if (eq page.attributes.theme "training")}} is-current{{/if}}">
+          <a class="navbar-link" href="https://graphacademy.neo4j.com/?ref=docs-nav"{{#if (eq page.attributes.theme "training")}} aria-current="page"{{/if}}>GraphAcademy</a>
           <div class="navbar-dropdown">
             <div class="navbar-item project">
               <a class="project-name" href="https://graphacademy.neo4j.com/categories/beginners/?ref=docs-nav" target="_blank">Beginners Courses</a>

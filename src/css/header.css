@@ -351,8 +351,12 @@ html[style*="color-scheme: dark"] #theme-dropdown .theme-icon-light { display: n
     font-size: calc(12 / var(--rem-base) * 1.25rem);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--toc-heading-font-color);
+    color: var(--navbar-font-color);
     padding: 0.75rem 0;
+  }
+
+  .navbar-end .navbar-item.is-current .navbar-link {
+    color: var(--toc-active-font-color);
   }
 
   .navbar-end .navbar-item:has(#search_open) {
@@ -563,17 +567,18 @@ html[style*="color-scheme: dark"] #theme-dropdown .theme-icon-light { display: n
     color: var(--navbar-font-color);
   }
 
-  .navbar-end > a.navbar-item:hover,
-  .navbar-end .navbar-link:hover {
-    color: var(--toc-heading-font-color);
-  }
-
   .navbar-end .navbar-link::after {
     border-color: var(--toc-heading-font-color);
   }
 
-  .navbar-item.has-dropdown:hover .navbar-link {
-    color: var(--toc-heading-font-color);
+  .navbar-end > .navbar-item.has-dropdown:hover {
+    background-color: light-dark(var(--theme-light-color-neutral-hover), var(--theme-dark-color-neutral-pressed));
+  }
+
+  /* Active header tab: normal text until active, like the left nav */
+  .navbar-end > .navbar-item.is-current,
+  .navbar-end > .navbar-item.is-current .navbar-link {
+    color: var(--toc-active-font-color);
   }
 
   .navbar .navbar-brand .navbar-end {
