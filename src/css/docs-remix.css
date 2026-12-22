@@ -184,9 +184,12 @@ body.docs main > .content {
   padding: 0.25rem 1.5rem 0.25rem 0.5rem;
 }
 
-/* tab overview pages: larger title with more space above */
+/* tab overview pages: no breadcrumbs, but the title sits where it does on other pages */
+.docs .toolbar.is-tab-overview .breadcrumbs {
+  visibility: hidden;
+}
+
 .docs .page-header.is-tab-overview h1.page {
-  margin: 1.5rem 0 0.5rem;
   font-size: 2.5rem;
   font-weight: 700;
 }
