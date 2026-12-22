@@ -33,7 +33,7 @@ body {
 
 .navbar {
   background: var(--navbar-background);
-  color: var(--navbar-font-color);
+  color: var(--palette-neutral-60);
   font-size: calc(16 / var(--rem-base) * 1rem);
   height: var(--navbar-height);
   position: fixed;
@@ -79,7 +79,7 @@ body {
      (see the max-width: 1239px block below) - drop the "Documentation" text
      label at phone widths and keep just the logo mark, freeing up the room
      those icons need to stay visible without overlapping or overflowing. */
-  .navbar-brand .header-home:last-child {
+  .navbar-brand .navbar-title {
     display: none;
   }
 }
@@ -122,7 +122,6 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   width: var(--nav-width);
   display: flex;
   flex-shrink: 0;
-  column-gap: 1.5rem;
   padding: 1rem;
   /* height: var(--navbar-height); */
 }
@@ -259,7 +258,12 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
    inconsistency there while the logo visibly jumped a few px at the boundary. */
 .navbar-brand .header-home {
   align-items: center;
+  column-gap: 0.5rem;
   display: flex;
+}
+
+.navbar-title {
+  text-transform: uppercase;
 }
 
 @media screen and (max-width: 77.4375rem) {
@@ -593,12 +597,6 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
 .search .search-container .search-form {
   background: var(--navbar-background);
   border-top-color: var(--color-docs);
-}
-
-.navbar,
-.navbar-brand .header-home:first-child,
-.navbar-brand .header-home:first-child a {
-  color: var(--palette-neutral-60);
 }
 
 @media screen and (min-width: 77.5rem) {
