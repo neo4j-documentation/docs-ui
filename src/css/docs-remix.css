@@ -197,3 +197,7 @@ body.docs main > .content {
 .docs .page-header.is-tab-overview ~ .sect1.cards .sectionbody > div.sect2 {
   background-color: light-dark(var(--palette-neutral-12-5), var(--theme-dark-color-neutral-bg-default));
 }
+
+.docs .page-header.is-tab-overview ~ .sect1.cards .sect2 .paragraph.link {
+  padding-top: 0.5rem;
+}
