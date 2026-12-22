@@ -1,0 +1,71 @@
+// The header HTML is baked into each page when that page is built, but site.js is shared by
+// all of them. Bring the baked header up to date here, so that a header change reaches every
+// page without rebuilding the docs. The partials render the same header, which keeps pages
+// correct without JavaScript and avoids a visible change on freshly built ones.
+//
+// This must run before the scripts that read or decorate the tabs (05 and 10).
+import tabsHelper from '../helpers/tabs'
+
+;(function () {
+  'use strict'
+
+  updateBrand(document.querySelector('.navbar-brand'))
+  updateTabs(document.querySelector('.navbar-tabs .category-ul'))
+
+  // Older pages have two links: the logo, and the word "Documentation".
+  function updateBrand (brand) {
+    if (!brand) return
+    var links = brand.querySelectorAll('a.header-home')
+    if (links.length < 2) return
+
+    var home = links[0]
+    var docs = links[1]
+    var title = document.createElement('span')
+    title.className = 'navbar-title'
+    title.textContent = 'Documentation'
+    home.setAttribute('href', docs.getAttribute('href'))
+    home.appendChild(title)
+
+    var logo = home.querySelector('img')
+    if (logo) logo.setAttribute('alt', 'Neo4j')
+    brand.removeChild(docs)
+  }
+
+  // Makes the tabs match tabs.js: titles, paths, order, additions and removals.
+  function updateTabs (list) {
+    if (!list) return
+    var baked = {}
+    Array.prototype.forEach.call(list.querySelectorAll('li[data-tab-id]'), function (li) {
+      baked[li.getAttribute('data-tab-id')] = li
+    })
+
+    // Tab links start with the docs root, which differs between sites. Read it from the
+    // Get Started tab, whose path is "/". Without it, leave the tabs as they are.
+    var first = baked['get-started'] && baked['get-started'].querySelector('a')
+    if (!first) return
+    var root = first.getAttribute('href').replace(/\/$/, '')
+
+    var items = tabsHelper.TABS.filter(function (tab) {
+      // debug tabs are shown only where the build included them
+      return !tab.debug || baked[tab.id]
+    }).map(function (tab) {
+      var li = baked[tab.id] || createTab(tab.id)
+      li.querySelector('a').setAttribute('href', root + tab.path)
+      li.querySelector('span').textContent = tab.title
+      return li
+    })
+
+    while (list.firstChild) list.removeChild(list.firstChild)
+    items.forEach(function (li) { list.appendChild(li) })
+  }
+
+  function createTab (id) {
+    var li = document.createElement('li')
+    var a = document.createElement('a')
+    li.setAttribute('data-tab-id', id)
+    a.className = 'header-tab'
+    a.appendChild(document.createElement('span'))
+    li.appendChild(a)
+    return li
+  }
+})()
