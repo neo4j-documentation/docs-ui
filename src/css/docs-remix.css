@@ -193,7 +193,7 @@ body.docs main > .content {
   font-weight: var(--body-font-weight-semibold);
 }
 
-/* tab overview pages: white cards in light mode, dark mode unchanged */
+/* tab overview pages: lighter cards in light mode, dark mode unchanged */
 .docs .page-header.is-tab-overview ~ .sect1.cards .sectionbody > div.sect2 {
-  background-color: light-dark(var(--palette-neutral-10), var(--theme-dark-color-neutral-bg-default));
+  background-color: light-dark(var(--palette-neutral-12-5), var(--theme-dark-color-neutral-bg-default));
 }
