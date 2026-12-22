@@ -443,13 +443,17 @@ html.is-clipped--nav {
   border-radius: 0.5rem;
 }
 
-.is-current-page.is-active > a {
+/* A current page that also has children wraps its link in .nav-item-row. It stays
+   highlighted whether or not its section is expanded. */
+.is-current-page.is-active > a,
+.is-current-page > .nav-item-row > a {
   background-color: var(--toc-hover-background-color);
   color: var(--toc-active-font-color);
   border-radius: 0.5rem;
 }
 
-.is-current-page.is-active > a::before {
+.is-current-page.is-active > a::before,
+.is-current-page > .nav-item-row > a::before {
   content: "";
   width: 0.25rem;
   height: 100%;
