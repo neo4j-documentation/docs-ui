@@ -1,8 +1,7 @@
-<div class="toolbar" role="navigation">
+{{!-- tab overview pages hide the breadcrumbs but keep their space --}}
+<div class="toolbar{{#if (or page.attributes.tab-overview (eq page.attributes.tab-overview ''))}} is-tab-overview{{/if}}" role="navigation">
     {{> nav-toggle}}
-    {{!-- {{#unless page.attributes.tabOverview}} --}}
     {{> breadcrumbs}}
-    {{!-- {{/unless}} --}}
     {{> edit-this-page-link}}
     {{!-- {{> search}} --}}
     {{!-- {{> theme-selector}} --}}

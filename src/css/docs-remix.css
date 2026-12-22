@@ -183,3 +183,21 @@ body.docs main > .content {
   font-size: var(--typography-body-small-font-size);
   padding: 0.25rem 1.5rem 0.25rem 0.5rem;
 }
+
+/* tab overview pages: no breadcrumbs, but the title sits where it does on other pages */
+.docs .toolbar.is-tab-overview .breadcrumbs {
+  visibility: hidden;
+}
+
+.docs .page-header.is-tab-overview h1.page {
+  font-weight: var(--body-font-weight-semibold);
+}
+
+/* tab overview pages: lighter cards in light mode, dark mode unchanged */
+.docs .page-header.is-tab-overview ~ .sect1.cards .sectionbody > div.sect2 {
+  background-color: light-dark(var(--palette-neutral-12-5), var(--theme-dark-color-neutral-bg-default));
+}
+
+.docs .page-header.is-tab-overview ~ .sect1.cards .sect2 .paragraph.link {
+  padding-top: 0.5rem;
+}
