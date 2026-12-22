@@ -79,7 +79,8 @@ body {
      (see the max-width: 1239px block below) - drop the "Documentation" text
      label at phone widths and keep just the logo mark, freeing up the room
      those icons need to stay visible without overlapping or overflowing. */
-  .navbar-brand .navbar-title {
+  .navbar-brand .navbar-title,
+  .navbar-brand .header-home + .header-home {
     display: none;
   }
 }
@@ -262,8 +263,15 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   display: flex;
 }
 
-.navbar-title {
+.navbar-title,
+.navbar-brand .header-home + .header-home {
   text-transform: uppercase;
+}
+
+/* Pages built before the logo and title became one link still have two. Make
+   them look the same from first paint; 00-header.js then merges them. */
+.navbar-brand .header-home + .header-home {
+  margin-left: 0.5rem;
 }
 
 @media screen and (max-width: 77.4375rem) {
