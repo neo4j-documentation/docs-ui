@@ -183,3 +183,15 @@ body.docs main > .content {
   font-size: var(--typography-body-small-font-size);
   padding: 0.25rem 1.5rem 0.25rem 0.5rem;
 }
+
+/* tab overview pages: centre the title */
+.docs .page-header.is-tab-overview .sect-header {
+  flex: 1;
+  text-align: center;
+}
+
+.docs .page-header.is-tab-overview h1.page {
+  width: 100%;
+  margin: 1.5rem 0 0.5rem;
+  text-align: center;
+}

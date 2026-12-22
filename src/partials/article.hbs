@@ -10,9 +10,9 @@
 If you typed the URL of this page manually, please double check that you entered the address correctly.</p>
 </div>
 {{else}}
-<div class="page-header">
+<div class="page-header{{#if (or page.attributes.tab-overview (eq page.attributes.tab-overview ''))}} is-tab-overview{{/if}}">
   <div class="sect-header">
-    <h1 class="page{{#if (or page.attributes.tab-overview (eq page.attributes.tab-overview ''))}} sr-only{{/if}}{{#with (or page.attributes.role page.role) }}{{#each (split-string this ' ')}} label--{{{this}}}{{/each}}{{/with}}">{{{ page.title }}}</h1>
+    <h1 class="page{{#with (or page.attributes.role page.role) }}{{#each (split-string this ' ')}} label--{{{this}}}{{/each}}{{/with}}">{{{ page.title }}}</h1>
   </div>
   {{> nav-selectors}}
   {{> page-labels}}
