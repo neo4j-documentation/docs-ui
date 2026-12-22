@@ -1,8 +1,9 @@
 <div class="toolbar" role="navigation">
     {{> nav-toggle}}
-    {{!-- {{#unless page.attributes.tabOverview}} --}}
+    {{!-- the header tab already says where you are on a tab overview page --}}
+    {{#unless (or page.attributes.tab-overview (eq page.attributes.tab-overview ''))}}
     {{> breadcrumbs}}
-    {{!-- {{/unless}} --}}
+    {{/unless}}
     {{> edit-this-page-link}}
     {{!-- {{> search}} --}}
     {{!-- {{> theme-selector}} --}}
