@@ -190,6 +190,5 @@ body.docs main > .content {
 }
 
 .docs .page-header.is-tab-overview h1.page {
-  font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: var(--body-font-weight-semibold);
 }
