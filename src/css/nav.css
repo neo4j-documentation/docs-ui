@@ -543,10 +543,13 @@ html.is-clipped--nav {
   mask-size: auto 0.75em;
   width: 1.5rem;
   height: 50%;
+  -webkit-transform: rotate(-90deg);
+  transform: rotate(-90deg);
 }
 
 .nav-item.is-active > .nav-item-toggle:not(a)::after {
-  -webkit-transform: scaleY(-1);
+  -webkit-transform: none;
+  transform: none;
 }
 
 /* A link that also has children (e.g. a docset landing page) gets its toggle as a
@@ -626,8 +629,8 @@ html.is-clipped--nav {
   position: absolute;
   top: 50%;
   left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%) rotate(-90deg);
+  transform: translate(-50%, -50%) rotate(-90deg);
   background-color: currentColor;
   -webkit-mask: url(../img/chevron.svg) no-repeat center;
   mask: url(../img/chevron.svg) no-repeat center;
@@ -638,8 +641,8 @@ html.is-clipped--nav {
 }
 
 .nav-item.is-active > .nav-item-row > .nav-item-link-toggle::after {
-  -webkit-transform: translate(-50%, -50%) scaleY(-1);
-  transform: translate(-50%, -50%) scaleY(-1);
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 }
 
 .nav-item a[target="_blank"]:hover::after {
