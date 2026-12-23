@@ -211,6 +211,45 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   outline: 2px solid var(--color-docs, currentColor);
 }
 
+/* Tooltips matching the ones on the package's search and AI buttons. The text is
+   the button's accessible label. */
+@media (hover: hover) {
+  .navbar-item.docsets-toggle::after,
+  #theme-icon.navbar-item::after {
+    background: #3c3f44;
+    border-radius: 0.5rem;
+    color: #fff;
+    content: attr(aria-label);
+    font: 400 1rem / 1.5rem var(--body-font-family);
+    left: 50%;
+    opacity: 0;
+    padding: 0.25rem 0.5rem;
+    pointer-events: none;
+    position: absolute;
+    top: calc(100% + 0.3125rem);
+    transform: translateX(-50%);
+    visibility: hidden;
+    white-space: nowrap;
+    z-index: 1;
+  }
+
+  /* the last button is too close to the edge of the window to centre it */
+  #theme-icon.navbar-item::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  .navbar-item.docsets-toggle:hover::after,
+  .navbar-item.docsets-toggle:focus-visible::after,
+  #theme-icon.navbar-item:hover::after,
+  #theme-icon.navbar-item:focus-visible::after {
+    opacity: 1;
+    transition: opacity 0.15s 0.5s, visibility 0s 0.5s;
+    visibility: visible;
+  }
+}
+
 #theme-icon .theme-icon-light,
 #theme-icon .theme-icon-dark {
   width: 20px;
