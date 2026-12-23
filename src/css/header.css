@@ -881,6 +881,24 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
     color: transparent;
   }
 
+  @media (hover: hover) {
+    .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within)::after {
+      background: #3c3f44;
+      border-radius: 0.5rem;
+      color: #fff;
+      content: "Search";
+      font: 400 1rem / 1.5rem var(--body-font-family);
+      left: 50%;
+      padding: 0.25rem 0.5rem;
+      pointer-events: none;
+      position: absolute;
+      top: calc(100% + 0.3125rem);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      z-index: 1;
+    }
+  }
+
   .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:focus-within .ndl-text-input {
     left: 0.5rem;
     position: fixed;
