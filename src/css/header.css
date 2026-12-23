@@ -832,13 +832,39 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
     height: 32px;
     width: 32px;
   }
+
+  /* Closed, the field is just the magnifier: size and centre it like the icons
+     beside it */
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:not(:hover):not(:focus-within) .ndl-text-input {
+    width: 32px;
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:not(:hover):not(:focus-within) .ndl-input-wrapper {
+    padding: 0 0 0 5px; /* plus the 1px border */
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:not(:hover):not(:focus-within) .ndl-input-wrapper svg {
+    flex: none;
+    height: 20px;
+    width: 20px;
+  }
 }
 
 /* Below this the open search field would cover the section dropdown, so it takes
    over the header instead. Only on focus: doing that on hover would be jumpy. */
 @media screen and (max-width: 56.1875rem) {
   .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .ndl-text-input {
-    width: 2rem;
+    width: 32px;
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .ndl-input-wrapper {
+    padding: 0 0 0 5px;
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .ndl-input-wrapper svg {
+    flex: none;
+    height: 20px;
+    width: 20px;
   }
 
   .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .header-search::placeholder {
@@ -871,7 +897,6 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   }
 
   .navbar-icons {
-    gap: 0;
     margin-right: 0.5rem;
   }
 
