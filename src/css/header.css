@@ -857,8 +857,18 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
     width: 32px;
   }
 
+  /* closed it is an icon button like the others, so it hovers like one */
   .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .ndl-input-wrapper {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: transparent;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    height: 32px;
     padding: 0 0 0 5px;
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .header-search {
+    cursor: pointer;
   }
 
   .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .ndl-input-wrapper svg {
