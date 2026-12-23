@@ -354,7 +354,9 @@
   --footer-link_hover-font-color: var(--palette-neutral-20);
 
   /* dimensions and positioning */
-  --navbar-height: calc(68 / var(--rem-base) * 1rem);
+  /* px, not rem: the base font size differs either side of 64rem, and the header
+     should be the same height on both */
+  --navbar-height: 64px;
   --toolbar-height: calc(45 / var(--rem-base) * 1rem);
   --banner-height: calc(45 / var(--rem-base) * 1rem);
   --drawer-height: var(--toolbar-height);
