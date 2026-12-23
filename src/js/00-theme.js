@@ -40,9 +40,6 @@ import { createElement } from './modules/dom'
   if (!themeMenu) {
     themeMenu = createElement('div', 'navbar-item docs')
     themeMenu.setAttribute('id', 'theme-icon')
-    themeMenu.setAttribute('role', 'button')
-    themeMenu.setAttribute('tabindex', '0')
-    themeMenu.setAttribute('aria-label', 'Toggle colour theme')
     themeMenu.innerHTML = makeSvg('theme-icon-light', sunPath) + makeSvg('theme-icon-dark', moonPath)
     if (themeMenuContainer) {
       const searchOpenEl = themeMenuContainer.querySelector('#search_open')
@@ -52,6 +49,13 @@ import { createElement } from './modules/dom'
       const toolbarSidebar = document.querySelector('.toolbar .sidebar')
       if (toolbarSidebar) toolbarSidebar.appendChild(themeMenu)
     }
+  }
+
+  // The control is a div in the baked header, so give it button semantics
+  if (themeMenu) {
+    themeMenu.setAttribute('role', 'button')
+    themeMenu.setAttribute('tabindex', '0')
+    themeMenu.setAttribute('aria-label', 'Toggle colour theme')
   }
 
   const logos = document.querySelectorAll('.navbar-logo')

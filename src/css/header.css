@@ -175,17 +175,40 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   width: fit-content;
 }
 
+/* The library and theme buttons sit beside the chatbot package's search and AI
+   buttons, so they copy their box, icon colour, spacing and hover. */
+.navbar-item.docsets-toggle,
 #theme-icon.navbar-item {
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  display: flex;
   align-items: center;
+  align-self: center;
+  background: transparent;
+  border: none;
+  border-radius: 0.25rem;
+  color: light-dark(var(--theme-light-color-neutral-text-weak), var(--theme-dark-color-neutral-text-weak));
+  cursor: pointer;
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  margin-left: 0.25rem;
+  padding: 0;
+  width: 2rem;
 }
 
-#theme-icon:hover {
-  background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
-  color: light-dark(var(--theme-light-color-neutral-text-default), var(--theme-dark-color-primary-text));
-  border-radius: 0.5rem;
+#theme-icon.navbar-item {
+  margin-right: 1rem;
+}
+
+.navbar-item.docsets-toggle:hover,
+.navbar-item.docsets-toggle:focus-visible,
+#theme-icon.navbar-item:hover,
+#theme-icon.navbar-item:focus-visible {
+  background: rgba(0, 0, 0, 0.06);
+  color: light-dark(var(--theme-light-color-neutral-text-weak), var(--theme-dark-color-neutral-text-default));
+}
+
+.navbar-item.docsets-toggle:focus-visible,
+#theme-icon.navbar-item:focus-visible {
+  outline: 2px solid var(--color-docs, currentColor);
 }
 
 #theme-icon .theme-icon-light,

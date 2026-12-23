@@ -1,25 +1,3 @@
-/* Header toggle button (navbar-end). Gets its icon color from the shared
-   .navbar-item rule (--navbar-font-color) via its own navbar-item class - not set
-   here, and deliberately not `color: inherit` either. .navbar itself carries a
-   separate, non-dark-mode-aware color (--palette-neutral-60, for the logo/brand
-   text) that `inherit` would otherwise pick up, making this icon a dim, fixed grey
-   in dark mode instead of matching the other header icons (e.g. the theme toggle). */
-.docsets-toggle {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  height: 100%;
-}
-
-.docsets-toggle:hover,
-.docsets-toggle:focus-visible {
-  color: var(--color-docs, currentColor);
-  outline: none;
-}
-
 /* Modal dialog. Native <dialog> + showModal() centers it and supplies the
    backdrop via ::backdrop. */
 
