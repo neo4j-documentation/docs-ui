@@ -184,8 +184,9 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
 }
 
 /* The chatbot container has .navbar-tabs and .navbar-search, which would make it
-   stretch */
+   stretch, and hide search and AI at narrow widths */
 .navbar-icons #docs_chatbot {
+  display: flex;
   flex: none;
   height: auto;
   margin: 0;
@@ -375,13 +376,15 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
        actually ellipsing down. */
     min-width: 0;
     max-width: 100%;
-    /* Matches the first tab's own left inset exactly (.category-tabs's 0.75rem
-       padding-left + the tab <a>'s own 0.5rem side padding, in docs-remix.css) so the
-       label lands in precisely the same spot "Get Started" occupies in the full
-       tab row - crossing the breakpoint doesn't visually shift anything. */
-    padding: 0 1rem 0 1.25rem;
-    background: none;
-    border: none;
+    /* A bordered box. Its margin and left padding add up to the first tab's own
+       inset, so the text stays put when the tab row collapses into it. */
+    align-self: center;
+    height: 2rem;
+    margin-left: 0.5rem;
+    padding: 0 0.5rem 0 0.75rem;
+    background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
+    border: 1px solid light-dark(var(--theme-light-color-neutral-border-strong), var(--theme-dark-color-neutral-border-strong));
+    border-radius: 8px;
     /* Matches the tab links' own color (docs-remix.css) rather than the generic
        navbar text color, so the label reads the same on both sides of the
        breakpoint - not just in the same position but the same color too. */
@@ -397,19 +400,27 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
     white-space: nowrap;
   }
 
+  .navbar-tabs-trigger.has-section .navbar-tabs-trigger-label::before {
+    content: "Section: ";
+    color: light-dark(var(--theme-light-color-neutral-text-weak), var(--theme-dark-color-neutral-text-weak));
+    font-weight: var(--body-font-weight);
+  }
+
+  /* A square box, so the chevron stays centred whichever way it points: right
+     while the list is closed, down while it is open. The image points down. */
   .navbar-tabs-trigger::after {
     content: "";
     flex: none;
-    width: 0.5em;
-    height: 0.5em;
-    border-style: solid;
-    border-width: 0 0 1px 1px;
-    border-color: currentColor;
-    transform: rotate(-45deg);
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: currentColor;
+    -webkit-mask: url(../img/chevron.svg) no-repeat center / contain;
+    mask: url(../img/chevron.svg) no-repeat center / contain;
+    transform: rotate(-90deg);
   }
 
   #navbar-tabs.is-active .navbar-tabs-trigger::after {
-    transform: rotate(135deg);
+    transform: none;
   }
 
   /* Closed by default - the trigger above is the only always-visible part.
@@ -433,7 +444,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
        bottom border cuts across its top edge instead of sitting flush above
        it - the "disconnected" look. */
     top: calc(100% + 1px);
-    left: 0;
+    left: 0.5rem;
     min-width: 12rem;
     max-width: calc(100vw - 2rem);
     max-height: calc(100vh - var(--navbar-height) - 1rem);
@@ -813,4 +824,64 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
 
 .navbar-item.has-dropdown.getting-started-cta::after {
   content: none;
+}
+
+/* Phones: the search field takes over the header while in use, the theme switch
+   moves into the burger menu (00-header.js), and the logo gets less padding. */
+@media screen and (max-width: 37.4375rem) {
+  /* no room for the prefix: the section name matters more */
+  .navbar-tabs-trigger.has-section .navbar-tabs-trigger-label::before {
+    content: none;
+  }
+
+  .navbar-brand {
+    padding-left: 0.5rem;
+    padding-right: 0.25rem;
+  }
+
+  .navbar-icons {
+    gap: 0;
+    margin-right: 0.5rem;
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:focus-within .ndl-text-input {
+    left: 0.5rem;
+    position: fixed;
+    right: 0.5rem;
+    top: calc(var(--navbar-height) / 2);
+    transition: none;
+    width: auto;
+  }
+
+  .nav #theme-icon.navbar-item {
+    border-radius: 0;
+    border-top: 1px solid var(--nav-border-color);
+    column-gap: 0.75rem;
+    flex: none;
+    height: var(--drawer-height);
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0 1.5rem;
+    width: 100%;
+  }
+
+  /* the label shown as a tooltip in the header is plain text here */
+  .nav #theme-icon.navbar-item::after {
+    background: none;
+    color: inherit;
+    content: attr(aria-label);
+    font-size: 0.875rem;
+    opacity: 1;
+    padding: 0;
+    position: static;
+    transform: none;
+    visibility: inherit; /* hidden with the menu when it is closed */
+  }
+
+  /* the library button is now last, too close to the edge to centre its tooltip */
+  .navbar-icons .navbar-item.docsets-toggle::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
 }

@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var labelEl = trigger.querySelector('.navbar-tabs-trigger-label')
     var activeTab = panel.querySelector('.category-ul li.is-active .header-tab span')
     if (labelEl) labelEl.textContent = activeTab ? activeTab.textContent : 'Menu'
+    // the stylesheet prefixes the label with "Section:" when it names one
+    trigger.classList.toggle('has-section', !!activeTab)
 
     function open () {
       panel.classList.add('is-active')

@@ -12,6 +12,7 @@ import tabsHelper from '../helpers/tabs'
   updateBrand(document.querySelector('.navbar-brand'))
   updateTabs(document.querySelector('.navbar-tabs .category-ul'))
   groupIcons(document.querySelector('.header .navbar'))
+  placeThemeSwitch(document.getElementById('theme-icon'))
 
   // Older pages have two links: the logo, and the word "Documentation".
   function updateBrand (brand) {
@@ -41,6 +42,21 @@ import tabsHelper from '../helpers/tabs'
     group.className = 'navbar-icons'
     navbar.insertBefore(group, icons[0])
     Array.prototype.forEach.call(icons, function (icon) { group.appendChild(icon) })
+  }
+
+  // On phones the theme switch lives at the bottom of the burger menu, to leave
+  // room in the header. Pages without that menu keep it in the header.
+  function placeThemeSwitch (themeSwitch) {
+    var icons = document.querySelector('.navbar-icons')
+    var menu = document.querySelector('.nav-container .panels')
+    if (!themeSwitch || !icons || !menu || !document.querySelector('.nav-toggle')) return
+
+    var phone = window.matchMedia('(max-width: 37.4375rem)')
+    var place = function () {
+      (phone.matches ? menu : icons).appendChild(themeSwitch)
+    }
+    place()
+    if (phone.addEventListener) phone.addEventListener('change', place)
   }
 
   // Makes the tabs match tabs.js: titles, paths, order, additions and removals.
