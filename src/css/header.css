@@ -34,7 +34,7 @@ body {
 .navbar {
   background: var(--navbar-background);
   color: var(--palette-neutral-60);
-  font-size: calc(16 / var(--rem-base) * 1rem);
+  font-size: 14.22px; /* px throughout the header: rem changes size at 64rem */
   height: var(--navbar-height);
   position: fixed;
   top: 0;
@@ -123,7 +123,7 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   width: var(--nav-width);
   display: flex;
   flex-shrink: 0;
-  padding: 1rem;
+  padding: 16px;
   /* height: var(--navbar-height); */
 }
 
@@ -179,8 +179,8 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   align-items: center;
   display: flex;
   flex: none;
-  gap: 0.25rem;
-  margin: 0 1rem 0 auto;
+  gap: 4px;
+  margin: 0 16px 0 auto;
 }
 
 /* The chatbot container has .navbar-tabs and .navbar-search, which would make it
@@ -205,10 +205,10 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   color: light-dark(var(--theme-light-color-neutral-text-weak), var(--theme-dark-color-neutral-text-weak));
   cursor: pointer;
   display: inline-flex;
-  height: 2rem;
+  height: 32px;
   justify-content: center;
   padding: 0;
-  width: 2rem;
+  width: 32px;
 }
 
 .navbar-item.docsets-toggle:hover,
@@ -334,7 +334,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
    inconsistency there while the logo visibly jumped a few px at the boundary. */
 .navbar-brand .header-home {
   align-items: center;
-  column-gap: 0.5rem;
+  column-gap: 8px;
   display: flex;
 }
 
@@ -379,9 +379,9 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
     /* A bordered box. Its margin and left padding add up to the first tab's own
        inset, so the text stays put when the tab row collapses into it. */
     align-self: center;
-    height: 2rem;
-    margin-left: 0.5rem;
-    padding: 0 0.5rem 0 0.75rem;
+    height: 32px;
+    margin-left: 8px;
+    padding: 0 8px 0 12px;
     background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
     border: 1px solid light-dark(var(--theme-light-color-neutral-border-strong), var(--theme-dark-color-neutral-border-strong));
     border-radius: 8px;
@@ -826,8 +826,39 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   content: none;
 }
 
-/* Phones: the search field takes over the header while in use, the theme switch
-   moves into the burger menu (00-header.js), and the logo gets less padding. */
+/* the package sizes its search button in rem; keep it the size of the others */
+@media screen and (max-width: 89.9375rem) {
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot {
+    height: 32px;
+    width: 32px;
+  }
+}
+
+/* Below this the open search field would cover the section dropdown, so it takes
+   over the header instead. Only on focus: doing that on hover would be jumpy. */
+@media screen and (max-width: 56.1875rem) {
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .ndl-text-input {
+    width: 2rem;
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:hover:not(:focus-within) .header-search::placeholder {
+    color: transparent;
+  }
+
+  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:focus-within .ndl-text-input {
+    left: 0.5rem;
+    position: fixed;
+    right: 0.5rem;
+    top: calc(var(--navbar-height) / 2);
+    transition: none;
+    width: auto;
+    /* cover the logo and dropdown that would otherwise show around the field */
+    box-shadow: 0 0 0 14px var(--navbar-background);
+  }
+}
+
+/* Phones: the theme switch moves into the burger menu (00-header.js), and the logo
+   gets less padding. */
 @media screen and (max-width: 37.4375rem) {
   /* no room for the prefix: the section name matters more */
   .navbar-tabs-trigger.has-section .navbar-tabs-trigger-label::before {
@@ -842,15 +873,6 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   .navbar-icons {
     gap: 0;
     margin-right: 0.5rem;
-  }
-
-  .navbar-icons #docs_chatbot.chatbot-layout-header .header-search-slot:focus-within .ndl-text-input {
-    left: 0.5rem;
-    position: fixed;
-    right: 0.5rem;
-    top: calc(var(--navbar-height) / 2);
-    transition: none;
-    width: auto;
   }
 
   .nav #theme-icon.navbar-item {
