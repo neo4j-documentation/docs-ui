@@ -175,6 +175,23 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   width: fit-content;
 }
 
+.navbar-icons {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  margin: 0 1rem 0 auto;
+}
+
+/* The chatbot container has .navbar-tabs and .navbar-search, which would make it
+   stretch */
+.navbar-icons #docs_chatbot {
+  flex: none;
+  height: auto;
+  margin: 0;
+  width: auto;
+}
+
 /* The library and theme buttons sit beside the chatbot package's search and AI
    buttons, so they copy their box, icon colour, spacing and hover. */
 .navbar-item.docsets-toggle,
@@ -189,13 +206,8 @@ html[style*="color-scheme: light;"] .navbar-logo-dark {
   display: inline-flex;
   height: 2rem;
   justify-content: center;
-  margin-left: 0.25rem;
   padding: 0;
   width: 2rem;
-}
-
-#theme-icon.navbar-item {
-  margin-right: 1rem;
 }
 
 .navbar-item.docsets-toggle:hover,

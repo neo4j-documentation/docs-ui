@@ -11,6 +11,7 @@ import tabsHelper from '../helpers/tabs'
 
   updateBrand(document.querySelector('.navbar-brand'))
   updateTabs(document.querySelector('.navbar-tabs .category-ul'))
+  groupIcons(document.querySelector('.header .navbar'))
 
   // Older pages have two links: the logo, and the word "Documentation".
   function updateBrand (brand) {
@@ -29,6 +30,17 @@ import tabsHelper from '../helpers/tabs'
     var logo = home.querySelector('img')
     if (logo) logo.setAttribute('alt', 'Neo4j')
     brand.removeChild(docs)
+  }
+
+  // Older pages have the icons directly in the navbar, without their wrapper.
+  function groupIcons (navbar) {
+    if (!navbar || navbar.querySelector('.navbar-icons')) return
+    var icons = navbar.querySelectorAll('#docs_chatbot, #docsets-toggle, #theme-icon')
+    if (!icons.length) return
+    var group = document.createElement('div')
+    group.className = 'navbar-icons'
+    navbar.insertBefore(group, icons[0])
+    Array.prototype.forEach.call(icons, function (icon) { group.appendChild(icon) })
   }
 
   // Makes the tabs match tabs.js: titles, paths, order, additions and removals.
