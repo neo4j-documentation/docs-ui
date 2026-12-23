@@ -4,18 +4,13 @@
   left: 0;
   width: 100%;
   font-size: calc(17 / var(--rem-base) * 1rem);
-  z-index: var(--z-index-nav);
+  z-index: calc(var(--z-index-toolbar) - 1);
   visibility: hidden;
-}
-
-@media screen and (min-width: 48.0625rem) {
-  .nav-container {
-    width: var(--nav-width);
-  }
 }
 
 @media screen and (min-width: 64rem) {
   .nav-container {
+    width: var(--nav-width);
     font-size: 0.875rem;
     flex: none;
     position: static;
@@ -82,8 +77,10 @@ html.is-clipped--nav {
 }
 
 @media screen and (max-width: 63.9375rem) {
-  html.is-clipped--nav .toolbar {
+  /* "body" outranks the per-theme "body.docs .toolbar" offsets */
+  html.is-clipped--nav body .toolbar {
     position: fixed;
+    top: var(--navbar-height);
     width: 100%;
   }
 }

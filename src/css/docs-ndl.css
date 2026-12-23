@@ -892,10 +892,6 @@ body.docs .cards .sect2 .ulist ul li {
     top: 0;
   }
 
-  body.docs .nav-container {
-    z-index: 30;
-  }
-
   body.docs .cards .sectionbody > div.sect2 {
     flex: 0 1 49%;
   }

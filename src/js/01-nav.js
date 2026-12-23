@@ -241,11 +241,11 @@
 
   function showNav (e) {
     if (navToggle.classList.contains('is-active')) return hideNav(e)
-    var html = document.documentElement.querySelector('main.article')
+    var html = document.documentElement
     html.classList.add('is-clipped--nav')
     navToggle.classList.add('is-active')
     navContainer.classList.add('is-active')
-    html.addEventListener('click', hideNav)
+    html.addEventListener('click', hideNavOnOutsideClick)
     concealEvent(e)
   }
 
@@ -254,8 +254,12 @@
     html.classList.remove('is-clipped--nav')
     navToggle.classList.remove('is-active')
     navContainer.classList.remove('is-active')
-    html.removeEventListener('click', hideNav)
+    html.removeEventListener('click', hideNavOnOutsideClick)
     concealEvent(e)
+  }
+
+  function hideNavOnOutsideClick (e) {
+    if (!navContainer.contains(e.target)) hideNav(e)
   }
 
   // NOTE don't let event get picked up by window click listener
