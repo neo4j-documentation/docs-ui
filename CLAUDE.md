@@ -71,6 +71,29 @@ rebuilt, and rebuilding all the docs is not a practical way to roll out a change
 - Helpers: Antora loads each file in `src/helpers/` on its own, so one helper
   cannot `require` another.
 
+## Colours and styles: use Needle design tokens
+
+The Neo4j design system, Needle, is the `@neo4j-ndl/base` package. `site.css`
+imports its tokens from `node_modules/@neo4j-ndl/base/lib/tokens/css/tokens.css`.
+Where possible, take colours and other style values from there rather than writing
+them by hand. In order of preference:
+
+1. A variable already in `src/css/vars.css` that means what you need, such as
+   `--body-font-color` or `--default-border-color`.
+2. A semantic theme token, such as `--theme-light-color-neutral-text-default`,
+   paired with its `--theme-dark-*` counterpart in `light-dark()`.
+3. A palette token, such as `--palette-baltic-50`, when no theme token fits.
+4. A literal value only when Needle has nothing suitable. Say so to the user.
+
+The same applies to spacing (`--space-*`), corner radius (`--border-radius-*`) and
+other values the tokens cover.
+
+- Look the token up in `tokens.css`. Don't guess a name: a `var()` that names a
+  missing token fails silently.
+- Only the tokens are imported, not Needle's component CSS, so don't rely on
+  Needle's class names to style anything.
+- Older CSS has some hard-coded values. Don't rewrite them unless asked.
+
 ## Theming
 
 - Colour variables are in `src/css/vars.css`, declared once with
