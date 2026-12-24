@@ -140,7 +140,7 @@
 }
 
 .docs .toolbar .edit-this-page a {
-  color: var(--breadcrumbs-color);
+  color: var(--link-font-color);
   text-decoration: none;
 }
 
@@ -170,7 +170,7 @@ body.docs main > .content {
 }
 
 .docs .page-header > div.selectors {
-  padding: 0.5rem 0;
+  padding: 0.75rem 0;
 }
 
 .docs .page-header .nav-panel-versions {
@@ -199,4 +199,130 @@ body.docs main > .content {
 
 .docs .page-header.is-tab-overview ~ .sect1.cards .sect2 .paragraph.link {
   padding-top: 0.5rem;
+}
+
+/* breadcrumbs: chevron separators, and the parent page stands out */
+.docs:not(.kb) .breadcrumbs li {
+  display: flex;
+  align-items: center;
+}
+
+.docs:not(.kb) .breadcrumbs li::after {
+  content: '';
+  width: 0.35em;
+  height: 0.35em;
+  margin: 0 0.75em 0 0.6em;
+  padding: 0;
+  border: solid var(--toolbar-muted-color);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+.docs:not(.kb) .breadcrumbs li:last-of-type::after {
+  content: none;
+}
+
+.docs:not(.kb) .breadcrumbs li:last-of-type {
+  font-weight: var(--body-font-weight-semibold);
+}
+
+/* one row for the breadcrumbs and 'Raise an issue', as wide as the article text */
+@media screen and (min-width: 64rem) {
+  .docs:not(.kb) .toolbar {
+    align-items: center;
+    gap: 1rem;
+    margin: 0 3rem;
+    max-width: calc(var(--doc-max-width--desktop) - 2rem);
+    padding: 2rem 0 0.75rem;
+  }
+
+  .docs:not(.kb) .breadcrumbs {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .docs:not(.kb) .breadcrumbs ul {
+    padding: 0;
+  }
+
+  .docs:not(.kb) .edit-this-page {
+    align-self: center;
+    margin-left: auto;
+    padding: 0;
+    white-space: nowrap;
+  }
+}
+
+/* leave room for the contents column, so the row ends where the article text does.
+   248px: the 220px .toc-menu, its 0.75rem margin and the column's 1rem padding */
+@media screen and (min-width: 64rem) {
+  .docs:not(.kb, .cheat-sheet) main:has(> .content > aside.toc.sidebar) > .toolbar {
+    margin-right: calc(3rem + 248px);
+  }
+}
+
+/* the version selector looks like the section menu that replaces the header tabs (header.css) */
+.docs:not(.cheat-sheet) .page-header .version-dropdown {
+  width: max-content;
+}
+
+.docs:not(.cheat-sheet) .page-header .nav-panel-versions .version-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 32px;
+  padding: 0 12px;
+  background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
+  border: 1px solid light-dark(var(--theme-light-color-neutral-border-strong), var(--theme-dark-color-neutral-border-strong));
+  border-radius: 8px;
+  color: var(--color-docs);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--body-font-weight-semibold);
+}
+
+.docs:not(.cheat-sheet) .page-header .version-dropdown-trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* down while the list is closed, up while it is open */
+.docs:not(.cheat-sheet) .page-header .version-dropdown-trigger::after {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: currentColor;
+  -webkit-mask: url(../img/chevron.svg) no-repeat center / contain;
+  mask: url(../img/chevron.svg) no-repeat center / contain;
+}
+
+.docs:not(.cheat-sheet) .page-header .version-dropdown.is-active .version-dropdown-trigger::after {
+  transform: rotate(180deg);
+}
+
+/* open, the button is the top of the box and the list is the rest of it */
+.docs:not(.cheat-sheet) .page-header .version-dropdown.is-active .version-dropdown-trigger {
+  border-bottom-color: transparent;
+  border-radius: 8px 8px 0 0;
+}
+
+.docs:not(.cheat-sheet) .page-header .version-dropdown .version-dropdown-list {
+  top: 100%;
+  margin: -1px 0 0;
+  padding: 0.5rem;
+  min-width: 100%;
+  width: max-content;
+  background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
+  border: 1px solid light-dark(var(--theme-light-color-neutral-border-strong), var(--theme-dark-color-neutral-border-strong));
+  border-top-color: light-dark(var(--theme-light-color-neutral-border-weak), var(--theme-dark-color-neutral-border-weak));
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 16px rgba(10, 10, 10, 0.15); /* as the section menu */
+}
+
+.docs:not(.cheat-sheet) .page-header .version-selector {
+  font-size: var(--typography-body-small-font-size);
+  border-radius: 8px;
 }
