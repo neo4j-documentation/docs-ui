@@ -32,7 +32,7 @@ CI publishes with). Install with `npm i`.
 There is no `verify:preview` script here (other Neo4j docs repos have one).
 
 Before opening a pull request, run `npm run lint` and `npx gulp bundle`, check
-visual changes in a browser, then wait for the PR checks and report the result.
+visual changes in a browser (see the next section), then wait for the PR checks and report the result.
 
 - The preview renders the pages in `preview-src/`, with sample data from
   `preview-src/ui-model.yml`. To check something it doesn't cover, add a temporary
@@ -53,6 +53,38 @@ rebuilt, and rebuilding all the docs is not a practical way to roll out a change
   how an already-built page will look and behave with the new assets.
 - For header changes, update `src/js/00-header.js` as well as the partials. It
   brings the baked header up to date at runtime.
+
+## Give the user a preview to verify
+
+For any change that affects what readers see or do, build pages from real docs
+content, serve them, and give the user a link to click. The pages in
+`preview-src/` are samples, so don't rely on them alone.
+
+1. In this repo, run `npx gulp bundle`.
+2. Pick a docs content repo with pages the change affects, such as
+   `neo4j/docs-getting-started` or `neo4j/docs-cypher`. Ask the user where their
+   clone is, or ask before cloning one.
+3. From that repo, build with the local bundle, writing the output to a new
+   temporary directory so that its checkout isn't changed:
+
+   ```
+   npx antora preview.yml --ui-bundle-url=<docs-ui>/build/ui-bundle.zip --to-dir=<tmp>/site
+   ```
+
+4. Serve the output in the background and leave it running:
+
+   ```
+   python3 -I -m http.server 8099 --bind 127.0.0.1 --directory <tmp>/site
+   ```
+
+5. Check that the page loads, then give the user the full link to each page worth
+   looking at, such as
+   `http://127.0.0.1:8099/getting-started/whats-neo4j/`, and say what to look for.
+
+A single-docset build can't show everything: links to other docsets and tabs
+don't resolve, and the nav isn't combined with other docsets. To check how
+already-built pages cope with a change, keep a build made before it and replace
+only its `assets/` CSS and JavaScript with the new ones.
 
 ## Where things are
 
