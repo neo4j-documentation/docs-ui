@@ -1,4 +1,5 @@
-{{#unless page.attributes.origin-private}}
+{{!-- hidden for private origins and for tab overview pages (a bare :page-tab-overview: is '') --}}
+{{#unless (or page.attributes.origin-private page.attributes.tab-overview (eq page.attributes.tab-overview ''))}}
   {{#if (and page.fileUri (not env.CI))}}
     <div class="edit-this-page"><a href="{{page.fileUri}}">Edit this Page</a></div>
   {{else if (and page.editUrl (or env.FORCE_SHOW_EDIT_PAGE_LINK (not page.origin.private)))}}

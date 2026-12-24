@@ -1,0 +1,484 @@
+/* Modal dialog. Native <dialog> + showModal() centers it and supplies the
+   backdrop via ::backdrop. */
+
+.docsets-modal {
+  /* The width of the version controls: the select box. Wide enough for
+     `2026.11 (Current) (LTS)` beside HTML, PDF and the chevron. */
+  --docsets-versions-width: 20rem;
+
+  /* The sizes that put the divider between the version and HTML a known distance from the
+     right edge: the links are at least this wide (a little more than their text and padding),
+     so the "Versions" heading can be centred on it by calculation, not by eye. */
+  --docsets-gap: 0.5rem;
+  --docsets-slot-width: 1.5rem;
+  --docsets-html-width: 3.1rem;
+  --docsets-pdf-width: 2.5rem;
+
+  /* wide enough that docset titles rarely wrap beside the version controls */
+  width: min(760px, 94vw);
+  max-height: 82vh;
+  padding: 0;
+  border: 1px solid var(--palette-neutral-25);
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  background: var(--body-background, var(--nav-background));
+  color: var(--body-font-color, var(--toc-item-font-color));
+  overflow: hidden;
+}
+
+/* Laid out as a column once open (not on the base rule, which would override the
+   closed dialog's display: none), so the title stays fixed and only the body scrolls. */
+.docsets-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.docsets-modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.docsets-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* left: body padding (1.5rem) + row padding (0.5rem), so the heading lines up
+     with the docset titles; right: the close button's own 0.5rem padding puts its
+     glyph level with the row dropdowns */
+  padding: 1rem 1.5rem 1rem 2rem;
+  border-bottom: 1px solid var(--palette-neutral-25);
+}
+
+.docsets-modal__header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: var(--body-font-weight-bold, 600);
+  color: var(--nav-heading-font-color, inherit);
+  letter-spacing: -0.01em;
+}
+
+.docsets-modal__close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.75rem;
+  line-height: 1;
+  padding: 0 0.5rem;
+  border-radius: 0.25rem;
+  opacity: 0.6;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.docsets-modal__close:hover,
+.docsets-modal__close:focus-visible {
+  opacity: 1;
+  background: var(--toc-hover-background-color, rgba(0, 0, 0, 0.04));
+  outline: none;
+}
+
+.docsets-modal__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 1.5rem 1.5rem;
+  overflow-y: auto;
+}
+
+/* Column headings: the first row of the body, stuck to its top as the list scrolls. They are
+   inside the scrolling body, not above it, so they are the same width as the rows (the body's
+   scrollbar takes the same space from both) and "Docset" and "Versions" line up with them. */
+.docsets-modal__body .docsets-columns {
+  position: sticky;
+  top: 0;
+  /* above an open version list that has scrolled up under it */
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem;
+  background: var(--body-background, var(--nav-background));
+  border-bottom: 1px solid var(--palette-neutral-25);
+  font-size: 0.8125rem;
+  font-weight: var(--body-font-weight-semibold, 600);
+  color: var(--toc-item-font-color);
+}
+
+.ndl-theme-dark .docsets-modal__body .docsets-columns {
+  border-bottom-color: var(--theme-dark-color-neutral-border-weak);
+}
+
+.docsets-modal__body .sort-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: -0.375rem;
+  padding: 0.25rem 0.375rem;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.docsets-modal__body .sort-head:hover,
+.docsets-modal__body .sort-head:focus-visible {
+  background: var(--toc-hover-background-color, rgba(0, 0, 0, 0.04));
+  outline: none;
+}
+
+.docsets-modal__body .sort-head svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* "Versions" centred on the divider between the version labels and HTML. The divider is a known
+   distance from the right edge, worked out from the same sizes the rows use (the box's border and
+   padding, the chevron slot, the PDF and HTML links, and the gaps between them), so the heading is
+   shifted left by that distance and then half its own width back, which centres it on the line. */
+.docsets-modal__body .docsets-columns-versions {
+  position: relative;
+  right: calc(0.5rem + 1px + var(--docsets-slot-width) + var(--docsets-gap) + var(--docsets-pdf-width) + var(--docsets-gap) + var(--docsets-html-width) + var(--docsets-gap) / 2);
+  transform: translateX(50%);
+}
+
+/* The Group toggle in the title bar, beside the close button */
+.docsets-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.docsets-modal__group {
+  padding: 0.25rem 0.625rem;
+  background: none;
+  border: 1px solid var(--palette-neutral-25);
+  border-radius: var(--border-radius-sm);
+  color: var(--toc-item-font-color);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: var(--body-font-weight-semibold, 600);
+  cursor: pointer;
+}
+
+.docsets-modal__group:hover,
+.docsets-modal__group:focus-visible {
+  background: var(--toc-hover-background-color, rgba(0, 0, 0, 0.04));
+  outline: none;
+}
+
+.docsets-modal__group.is-active {
+  background: var(--theme-light-color-primary-bg-weak);
+  border-color: var(--theme-light-color-primary-border-strong);
+  color: var(--theme-light-color-primary-text);
+}
+
+.docsets-modal__group:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ndl-theme-dark .docsets-modal__group.is-active {
+  background: var(--theme-dark-color-primary-bg-weak);
+  border-color: var(--theme-dark-color-primary-border-strong);
+  color: var(--theme-dark-color-primary-text);
+}
+
+/* Grouped view: a heading above each group's list of rows. Uses Needle's
+   subheading type scale and primary text colour (with its dark counterpart), plus a
+   weak bottom border, so the headings read as section titles against the bold
+   neutral docset titles. */
+.docsets-modal__body .docsets-group-title {
+  margin: 1.5rem 0 0.25rem;
+  padding: 0 0.5rem 0.375rem;
+  border-bottom: 1px solid var(--theme-light-color-neutral-border-weak, var(--palette-neutral-25));
+  font-family: var(--typography-subheading-large-font-family, inherit);
+  font-size: var(--typography-subheading-large-font-size, 1rem);
+  font-weight: var(--typography-subheading-large-font-weight, 600);
+  line-height: var(--typography-subheading-large-line-height, 1.5);
+  letter-spacing: var(--typography-subheading-large-letter-spacing, normal);
+  color: var(--theme-light-color-primary-text);
+}
+
+.ndl-theme-dark .docsets-modal__body .docsets-group-title {
+  border-bottom-color: var(--theme-dark-color-neutral-border-weak);
+  color: var(--theme-dark-color-primary-text);
+}
+
+/* The first group heading sits at the same level as the first row in the flat list:
+   a row's own top padding (0.375rem) is what offsets its title from the list's top. */
+.docsets-modal__body .docsets-group:first-child .docsets-group-title {
+  margin-top: 0.375rem;
+}
+
+/* Components list - a single column, one row per docset: title on the left,
+   version picker and PDF link on the right. */
+
+.docsets-modal__body .components,
+.docsets-modal__body .components > .component {
+  list-style: none;
+}
+
+.docsets-modal__body .components {
+  margin: 0;
+  padding: 0;
+}
+
+.docsets-modal__body .component {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  /* a line between rows (no stripes, no hover colour: both were distracting) */
+  border-bottom: 1px solid var(--palette-neutral-25);
+  border-radius: 0;
+}
+
+.ndl-theme-dark .docsets-modal__body .component {
+  border-bottom-color: var(--theme-dark-color-neutral-border-weak);
+}
+
+.docsets-modal__body .component .title {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--body-font-weight-bold);
+  color: var(--nav-heading-font-color);
+  font-size: 0.95rem;
+}
+
+.docsets-modal__body .controls {
+  display: flex;
+  align-items: center;
+  flex: none;
+  /* sized to its content, so a row with little to show (one version, only HTML) leaves the
+     title the room; the entries inside are right-aligned and each has a place for PDF and
+     the chevron, so HTML and PDF still line up (see .version-entry) */
+  max-width: 60%;
+  font-size: 0.8125rem;
+}
+
+/* The version dropdown's visible entry looks like a single-version row, so all rows
+   share one layout. The list (nav.css) opens under the entry, right-aligned. */
+.docsets-modal__body .version-dropdown {
+  /* the select box has one width for every row; a narrower box makes the label spill over its
+     padding */
+  width: var(--docsets-versions-width);
+  max-width: 100%;
+}
+
+/* With several versions the whole entry is one select box: border and background as nav.css's
+   .dropdown-styles, the version, HTML and PDF inside it, and the chevron button at its end.
+   Single-version entries get a transparent border of the same size, so everything lines up. */
+.docsets-modal__body .version-entry.is-inline,
+.docsets-modal__body .version-dropdown-head {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid transparent;
+}
+
+.docsets-modal__body .version-dropdown-head {
+  border-color: var(--dropdown-border-color, var(--palette-neutral-25));
+  border-radius: var(--border-radius-sm);
+  background: var(--dropdown-background-color, transparent);
+}
+
+.docsets-modal__body .version-dropdown-head .version-name {
+  cursor: pointer;
+}
+
+.docsets-modal__body .version-dropdown-head:hover,
+.docsets-modal__body .version-dropdown.is-active .version-dropdown-head {
+  border-color: var(--theme-light-color-primary-border-strong);
+}
+
+.docsets-modal__body .version-dropdown.is-active .version-dropdown-head {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.ndl-theme-dark .docsets-modal__body .version-dropdown-head:hover,
+.ndl-theme-dark .docsets-modal__body .version-dropdown.is-active .version-dropdown-head {
+  border-color: var(--theme-dark-color-primary-border-strong);
+}
+
+/* The chevron button: a bare icon at the end of the box */
+.docsets-modal__body .version-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  color: var(--toc-item-font-color);
+  cursor: pointer;
+}
+
+.docsets-modal__body .version-dropdown-trigger:focus-visible {
+  outline: 2px solid var(--theme-light-color-primary-border-strong);
+  outline-offset: 1px;
+}
+
+.docsets-modal__body .version-dropdown-chevron {
+  width: 0.75em;
+  height: 0.75em;
+  background-color: currentColor;
+  -webkit-mask: url(../img/chevron.svg) no-repeat center / contain;
+  mask: url(../img/chevron.svg) no-repeat center / contain;
+  transition: transform 0.15s;
+}
+
+.docsets-modal__body .version-dropdown.is-active .version-dropdown-chevron {
+  transform: scaleY(-1);
+}
+
+.docsets-modal__body .version-dropdown .version-dropdown-list {
+  left: auto;
+  right: 0;
+  /* wide enough for `<version> (latest) | HTML | PDF` with the padding round each link */
+  max-width: 20rem;
+  /* Hangs straight off the trigger (nav.css leaves a gap) so it reads as part of it,
+     not as the list for the row it happens to cover */
+  top: 100%;
+  margin-top: -1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-color: var(--theme-light-color-primary-border-strong);
+}
+
+.ndl-theme-dark .docsets-modal__body .version-dropdown .version-dropdown-list {
+  border-color: var(--theme-dark-color-primary-border-strong);
+}
+
+/* `<version> | HTML | PDF [chevron]`, as a flex row. HTML and PDF take the width of their own
+   text, so they are the same size in every row; where a row has no PDF there is an invisible
+   copy of the link, and where it has no chevron an empty slot the size of the button, so the
+   links end up in the same place in every row and in the open list without any column widths
+   to tune. Every entry has the same side padding, so the box and the list entries match. */
+.docsets-modal__body .version-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--docsets-gap);
+  padding: 0.375rem 0.5rem;
+  white-space: nowrap;
+}
+
+.docsets-modal__body .version-slot {
+  flex: none;
+  width: var(--docsets-slot-width);
+  height: var(--docsets-slot-width);
+}
+
+/* "(Current)", "(LTS)": the page selector's text after the version, smaller. The same colour as
+   the version: the muted nav grey (#959aa1) is 2.6-2.8:1 on the light backgrounds, well short of
+   the 4.5:1 that text this size needs. */
+.docsets-modal__body .version-tag {
+  font-size: 0.75rem;
+  color: inherit;
+}
+
+.docsets-modal__body .version-name {
+  flex: 1;
+  min-width: 0;
+  /* Right-aligned, next to HTML, so the spare space falls on its left, with the title's,
+     instead of between it and the links */
+  text-align: right;
+  /* The same padding as the HTML and PDF links, so the text sits the same distance from the
+     divider on both sides. This element holds the tag too, so it applies with or without one. */
+  padding: 0.125rem 0.375rem;
+  /* If a label is ever longer than the room it has, clip it rather than let it run over the
+     divider and the HTML link */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--toc-item-font-color);
+}
+
+.docsets-modal__body .version-name:empty {
+  display: none;
+}
+
+/* With the name hidden, nothing takes the spare room of an entry that has a fixed width (the select
+   box and the open list), so the links would sit at its left. Take that room with the HTML link's
+   margin instead, so HTML and PDF stay at the right as in the entries that have a version. */
+.docsets-modal__body .version-entry > .version-name:empty + a {
+  margin-left: auto;
+}
+
+/* HTML and PDF links share one hover style: a rounded background, no underline. (In the
+   dropdown list nav.css already gives .version-selector this background; the PDF link
+   has no such class, so it is set here for both.) */
+.docsets-modal__body .version-entry a,
+.docsets-modal__body .version-entry .is-placeholder {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0.125rem 0.375rem;
+  text-align: center;
+  color: var(--color-docs, currentColor);
+  text-decoration: none;
+}
+
+.docsets-modal__body .version-entry a.version-selector {
+  min-width: var(--docsets-html-width);
+}
+
+.docsets-modal__body .version-entry .pdf-link {
+  min-width: var(--docsets-pdf-width);
+}
+
+.docsets-modal__body .version-entry .is-placeholder {
+  visibility: hidden;
+}
+
+.docsets-modal__body .version-entry a:hover,
+.docsets-modal__body .version-entry a:focus-visible {
+  background: var(--theme-light-color-neutral-bg-strong);
+  text-decoration: none;
+  outline: none;
+}
+
+/* The divider before HTML (when there is a version before it) and before PDF, drawn in the middle
+   of the gap so a link's hover background keeps its distance from it */
+.docsets-modal__body .version-entry > .version-name:not(:empty) + a::before,
+.docsets-modal__body .version-entry > a + .pdf-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--docsets-gap) / -2);
+  border-left: 1px solid var(--palette-neutral-25, currentColor);
+}
+
+/* In dark mode the links' hover background is the dark neutral */
+.ndl-theme-dark .docsets-modal__body .version-entry a:hover,
+.ndl-theme-dark .docsets-modal__body .version-entry a:focus-visible {
+  background: var(--theme-dark-color-neutral-bg-strong);
+}
+
+.docsets-modal__body .version-dropdown-list li.is-current .version-name {
+  font-weight: var(--body-font-weight-bold);
+}
+
+/* Dark mode. --nav-heading-font-color is a fixed grey with no dark value, which the title and
+   the docset names use, so they get Needle's default dark text. The dropdown background
+   (--dropdown-background-color) is the same colour as the links' hover, so in the modal the
+   select box and its list use a weaker neutral and the links keep the stronger one. */
+.ndl-theme-dark .docsets-modal__header h2,
+.ndl-theme-dark .docsets-modal__body .component .title {
+  color: var(--theme-dark-color-neutral-text-default);
+}
+
+.ndl-theme-dark .docsets-modal__body .version-dropdown-head,
+.ndl-theme-dark .docsets-modal__body .version-dropdown .version-dropdown-list {
+  background: var(--theme-dark-color-neutral-bg-weak);
+}
+
+/* nav.css gives the list's links the primary hover colour, which is close to the dropdown's */
+.ndl-theme-dark .docsets-modal__body .version-dropdown .version-dropdown-list a.version-selector:hover {
+  background: var(--theme-dark-color-neutral-bg-strong);
+}
