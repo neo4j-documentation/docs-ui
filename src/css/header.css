@@ -379,6 +379,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
     /* A bordered box. Its margin and left padding add up to the first tab's own
        inset, so the text stays put when the tab row collapses into it. */
     align-self: center;
+    width: 224px; /* the same as the list below it */
     height: 32px;
     margin-left: 8px;
     padding: 0 8px 0 12px;
@@ -411,6 +412,7 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
   .navbar-tabs-trigger::after {
     content: "";
     flex: none;
+    margin-left: auto;
     width: 0.75rem;
     height: 0.75rem;
     background-color: currentColor;
@@ -421,6 +423,13 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
 
   #navbar-tabs.is-active .navbar-tabs-trigger::after {
     transform: none;
+  }
+
+  /* open, the button is the top of the box and the list is the rest of it */
+  #navbar-tabs.is-active .navbar-tabs-trigger {
+    border-bottom-color: transparent;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   /* Closed by default - the trigger above is the only always-visible part.
@@ -437,24 +446,18 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
        the dropdown's actual list content - override back to auto. */
     height: auto;
     position: absolute;
-    /* #navbar-tabs is stretched (align-items: stretch) to .navbar's content-box
-       height, which - since .navbar is border-box with a 1px border-bottom -
-       is 1px short of .navbar's true (border-inclusive) bottom edge. Plain
-       top: 100% therefore lands the panel 1px too high, so the header's own
-       bottom border cuts across its top edge instead of sitting flush above
-       it - the "disconnected" look. */
-    top: calc(100% + 1px);
-    left: 0.5rem;
-    min-width: 12rem;
+    /* Starts on the button's bottom border: the button is 32px high and centred
+       in #navbar-tabs, so its bottom is 16px below the middle. */
+    top: calc(50% + 15px);
+    left: 8px;
+    width: 224px;
     max-width: calc(100vw - 2rem);
     max-height: calc(100vh - var(--navbar-height) - 1rem);
     overflow-y: auto;
-    background: var(--navbar-tabs-background);
-    border: 1px solid var(--navbar-tabs-border-color);
-    /* Square top corners read as an extension dropping straight from the header
-       (which the flush top edge, above, now sits directly against) rather than
-       a separate floating box - only the bottom corners round off. */
-    border-radius: 0 0 0.5rem 0.5rem;
+    background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
+    border: 1px solid light-dark(var(--theme-light-color-neutral-border-strong), var(--theme-dark-color-neutral-border-strong));
+    border-top-color: light-dark(var(--theme-light-color-neutral-border-weak), var(--theme-dark-color-neutral-border-weak));
+    border-radius: 0 0 8px 8px;
     box-shadow: 0 8px 16px rgba(10, 10, 10, 0.15);
     padding: 0.5rem;
     z-index: 500;
@@ -914,6 +917,10 @@ html[style*="color-scheme: dark"] #theme-icon .theme-icon-light { display: none;
 /* Phones: the theme switch moves into the burger menu (00-header.js), and the logo
    gets less padding. */
 @media screen and (max-width: 37.4375rem) {
+  #navbar-tabs.is-active .category-tabs {
+    border-top-right-radius: 8px;
+  }
+
   /* no room for the prefix: the section name matters more */
   .navbar-tabs-trigger.has-section .navbar-tabs-trigger-label::before {
     content: none;
