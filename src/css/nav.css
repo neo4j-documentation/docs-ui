@@ -270,10 +270,9 @@ html.is-clipped--nav {
   cursor: pointer;
 }
 
-/* A section heading promoted from a flat `* *Heading*` bullet renders bold
-   (`<strong>`) inline markup - it already gets its own heading treatment as a
-   toggle, so drop the redundant bold. */
-.nav-item-toggle strong {
+/* Bold in a content nav entry (`* *Nav title*`) is ignored: the entry looks the
+   same as it would without it. */
+.nav-menu strong {
   font-weight: inherit;
 }
 
@@ -422,11 +421,6 @@ html.is-clipped--nav {
   }
 }
 
-.nav-item .nav-text strong {
-  font-size: 16px;
-  font-weight: bold;
-}
-
 /* ================= */
 
 .sidebar-link {
@@ -521,11 +515,6 @@ html.is-clipped--nav {
 .nav-item[data-depth="5"] > span,
 .nav-item[data-depth="5"] > .nav-item-row {
   padding-left: 4.5rem;
-}
-
-.nav-item[data-depth="1"] > span strong {
-  font-size: 1rem;
-  color: var(--neutral-55);
 }
 
 .nav-item > .nav-item-toggle::after {
