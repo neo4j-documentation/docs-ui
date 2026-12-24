@@ -277,3 +277,19 @@ body.search--active {
 .search-results .search-pagination .search-pagination--next {
   margin-left: auto;
 }
+
+/* The chatbot package centres its dialogs with an inline-block strut, which wraps
+   onto a second line, leaving the dialog at the top, when the window is narrower
+   than the dialog and its margins. Centre with flexbox instead. */
+body .ndl-modal-wrapper {
+  display: flex;
+  padding: 32px 0;
+}
+
+body .ndl-modal-wrapper::after {
+  display: none;
+}
+
+body .ndl-modal-wrapper > .ndl-modal {
+  margin: auto;
+}
