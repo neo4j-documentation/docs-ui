@@ -67,11 +67,9 @@ import tabsHelper from '../helpers/tabs'
       baked[li.getAttribute('data-tab-id')] = li
     })
 
-    // Tab links start with the docs root, which differs between sites. Read it from the
-    // Get Started tab, whose path is "/". Without it, leave the tabs as they are.
-    var first = baked['get-started'] && baked['get-started'].querySelector('a')
-    if (!first) return
-    var root = first.getAttribute('href').replace(/\/$/, '')
+    // Tab links start with the docs root, which differs between sites
+    var root = docsRoot(baked)
+    if (root === null) return
 
     var items = tabsHelper.TABS.filter(function (tab) {
       // debug tabs are shown only where the build included them
@@ -85,6 +83,21 @@ import tabsHelper from '../helpers/tabs'
 
     while (list.firstChild) list.removeChild(list.firstChild)
     items.forEach(function (li) { list.appendChild(li) })
+  }
+
+  // Reads the docs root from a baked tab link: what is left once the tab's path is
+  // taken off the end. Get Started is not used, because older pages have it at
+  // /get-started/ rather than at the root. Returns null if no link matches.
+  function docsRoot (baked) {
+    var found = null
+    tabsHelper.TABS.some(function (tab) {
+      var a = tab.path !== '/' && baked[tab.id] && baked[tab.id].querySelector('a')
+      var href = a && a.getAttribute('href')
+      if (!href || href.slice(-tab.path.length) !== tab.path) return false
+      found = href.slice(0, -tab.path.length)
+      return true
+    })
+    return found
   }
 
   function createTab (id) {
