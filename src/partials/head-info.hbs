@@ -13,11 +13,13 @@
     {{/if}}
 
     {{#unless (eq page.attributes.pagination undefined)}}
-    {{#with page.previous}}
+    {{#with (pagination-links page)}}
+    {{#with this.previous}}
     <link rel="prev" href="{{{relativize ./url}}}">
     {{/with}}
-    {{#with page.next}}
+    {{#with this.next}}
     <link rel="next" href="{{{relativize ./url}}}">
+    {{/with}}
     {{/with}}
     {{/unless}}
 
