@@ -758,10 +758,15 @@ body.docs .icon img {
   background: transparent;
 }
 
-body.docs body.docs .cards .sect2 .icon img {
-  width: 4rem;
-  height: 4rem;
+/* Default card icon size, so every icon on a tab overview page displays the same
+   regardless of the SVG's own dimensions. Use .icon-l (below) for a larger one.
+   This selector used to say "body.docs body.docs", which never matched, so the
+   icons rendered at whatever size their SVG declared. */
+body.docs .cards .sect2 .icon img {
+  width: var(--space-48);
+  height: var(--space-48);
   padding: 0;
+  object-fit: contain;
 }
 
 body.docs .cards .sect2 .icon.icon-l img {
