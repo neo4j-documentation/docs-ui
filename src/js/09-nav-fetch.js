@@ -32,6 +32,14 @@
     isTabOverview: !!document.querySelector('.toolbar.is-tab-overview'),
   }
 
+  // The build-time nav of a tab overview page can have a section open: close it now,
+  // rather than leave it open until the fetched nav replaces it.
+  if (pageContext.isTabOverview) {
+    document.querySelectorAll('.nav-menu .docset-title.is-active').forEach(function (li) {
+      li.classList.remove('is-active')
+    })
+  }
+
   if (!pageContext.tabs) {
     console.debug('[nav-fetch] page has no tab; keeping build-time nav')
     return
