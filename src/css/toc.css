@@ -22,7 +22,7 @@
 
 .toc .toc-menu h2,
 .toc .theme-selector h2 {
-  color: var(--toc-heading-font-color);
+  color: var(--body-font-color);
   font-size: var(--doc-font-size-h5);
   font-weight: var(--body-font-weight-semibold);
   line-height: 1.5;
