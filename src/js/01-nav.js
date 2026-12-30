@@ -177,14 +177,14 @@
       scrollToCurrent()
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(scrollToCurrent)
     } else {
-      // No current-page item. A tab overview page, whose own nav entry is hidden,
-      // opens no sections. Otherwise open the current component's docset block
-      // (marked is-active by component+version match) so all its section headers
-      // are visible. If that component has no block here, just open the outer
-      // wrapper so the remaining docset headers are still visible. Without this
-      // the wrapper stays collapsed and the nav disappears.
-      var isTabOverview = !!document.querySelector('.toolbar.is-tab-overview')
-      var activeDocset = !isTabOverview && menuPanel.querySelector('.docset-title.is-active')
+      // No current-page item — e.g. a tab overview page, whose own nav entry is
+      // hidden. Open the current component's docset block (marked is-active by
+      // component+version match) so all its section headers are visible. If that
+      // component has no block here (its only content was the overview, now
+      // suppressed), just open the outer wrapper so the remaining docset headers
+      // are still visible. Without this the wrapper stays collapsed and the nav
+      // disappears.
+      var activeDocset = menuPanel.querySelector('.docset-title.is-active')
       if (activeDocset) {
         activateCurrentPath(activeDocset)
       } else {
@@ -193,7 +193,7 @@
         // are already suppressed, so they don't count.) Otherwise just open the
         // outer wrapper so all section headers show with nothing expanded.
         var docsets = find(menuPanel, '.docset-title')
-        if (!isTabOverview && docsets.length === 1) {
+        if (docsets.length === 1) {
           activateCurrentPath(docsets[0])
         } else {
           var navWrapper = menuPanel.querySelector('.nav-menu > .nav-list > .nav-item')

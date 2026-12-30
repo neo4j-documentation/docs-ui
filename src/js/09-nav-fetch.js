@@ -464,7 +464,7 @@
     // split one docset into several sibling blocks sharing the same component+version,
     // and matching on that alone would mark all of them active instead of just the
     // one actually containing the current page. Nothing is opened on a tab overview
-    // page. Mirrors nav-tree.hbs.
+    // page.
     var isActiveDocset = !pageContext.isTabOverview && (
       (item.soleBlock && item.component === pageContext.component && item.componentVersion === pageContext.version) ||
       containsUrl(item.items || [], pageContext.url)
