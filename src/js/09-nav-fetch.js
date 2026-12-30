@@ -29,6 +29,15 @@
     version: body.dataset.pageVersion || '',
     tabs: body.dataset.pageTabs || '',
     tabsGroup: body.dataset.pageTabsGroup || '',
+    isTabOverview: !!document.querySelector('.toolbar.is-tab-overview'),
+  }
+
+  // The build-time nav of a tab overview page can have a section open: close it now,
+  // rather than leave it open until the fetched nav replaces it.
+  if (pageContext.isTabOverview) {
+    document.querySelectorAll('.nav-menu .docset-title.is-active').forEach(function (li) {
+      li.classList.remove('is-active')
+    })
   }
 
   if (!pageContext.tabs) {
@@ -456,18 +465,18 @@
 
     var titleClass = 'nav-item docset-title'
     // A docset block is active (expanded) when it belongs to the current page's
-    // component+version. That's what makes the right section visible — including on
-    // the overview page, whose own nav entry is hidden so a URL match alone would
-    // fail. URL-containment is kept only as a fallback for cross-component promoted
-    // blocks (a page that lives inside another component's promoted section).
+    // component+version, or contains the current page (cross-component promoted
+    // blocks: a page that lives inside another component's promoted section).
     // The component+version match only counts when this is the sole top-level block
     // for that component+version (item.soleBlock) - page-tabs-promote-sections can
     // split one docset into several sibling blocks sharing the same component+version,
     // and matching on that alone would mark all of them active instead of just the
-    // one actually containing the current page. Mirrors nav-tree.hbs.
-    var isActiveDocset =
+    // one actually containing the current page. Nothing is opened on a tab overview
+    // page.
+    var isActiveDocset = !pageContext.isTabOverview && (
       (item.soleBlock && item.component === pageContext.component && item.componentVersion === pageContext.version) ||
       containsUrl(item.items || [], pageContext.url)
+    )
     if (isActiveDocset) titleClass += ' is-active'
 
     var isCurrentComponent = item.component === pageContext.component
