@@ -29,8 +29,8 @@
     {{/with}}
 
     {{!-- where to raise an issue about this page, for the feedback section.
-          Same rules as edit-this-page-link.hbs: not for private origins, hubs or tab overviews --}}
-    {{#unless (or page.attributes.origin-private page.attributes.tab-overview (eq page.attributes.tab-overview '') (eq (or page.attributes.role page.role) 'hub'))}}
+          Same rules as edit-this-page-link.hbs: not for private origins or tab overviews --}}
+    {{#unless (or page.attributes.origin-private page.attributes.tab-overview (eq page.attributes.tab-overview ''))}}
     {{#if (and page.editUrl (eq page.attributes.theme 'docs') (or env.FORCE_SHOW_EDIT_PAGE_LINK (not page.origin.private)))}}
     {{#with (edit-url-text page)}}
     <meta name="docs-issue-url" content="{{this.url}}">
