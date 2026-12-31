@@ -1,0 +1,12 @@
+{{!-- "Raise an issue" for pages where the chatbot script draws no feedback section.
+     Nothing on hub or tab overview pages, or without an issue URL --}}
+{{#if (and page.editUrl (eq page.attributes.theme 'docs') (not page.attributes.origin-private) (or env.FORCE_SHOW_EDIT_PAGE_LINK (not page.origin.private)))}}
+{{#unless (or page.attributes.tab-overview (eq page.attributes.tab-overview '') (eq (or page.attributes.role page.role) 'hub'))}}
+{{#with (edit-url-text page)}}
+<div class="docs-feedback-fallback">
+  <p>Feedback</p>
+  <a href="{{{this.url}}}">Raise an issue</a>
+</div>
+{{/with}}
+{{/unless}}
+{{/if}}

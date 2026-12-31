@@ -233,9 +233,4 @@ body.docshome .sect2 ul li a {
   body.docshome .toolbar {
     top: 0;
   }
-
-  body.docshome .nav-container {
-    z-index: 30;
-    margin-top: var(--toolbar-height);
-  }
 }

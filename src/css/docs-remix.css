@@ -1,0 +1,414 @@
+
+.docs .navbar a {
+  font-weight: var(--body-font-weight);
+  font-size: var(--toolbar-font-size);
+}
+
+.docs div.category-tabs {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  height: stretch;
+  /* 0.75rem + the tab link's 0.5rem side padding = the 1.25rem text inset the
+     mobile trigger in header.css lines up with. */
+  padding: 0 0 0 0.75rem;
+}
+
+.docs div.category-tabs ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  height: 100%;
+  gap: 0.5rem;
+  font-size: var(--toolbar-font-size);
+}
+
+.docs div.category-tabs ul li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Active-tab indicator: a bar flush with the bottom of the header, spanning the
+   full tab, with only its top corners rounded (a box-shadow can't do that). */
+.docs div.category-tabs ul li.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.25rem;
+  background: currentColor; /* the tab's text colour, so bar and title always match */
+  border-radius: 0.25rem 0.25rem 0 0;
+  pointer-events: none;
+}
+
+.docs div.category-tabs ul li.has-local-content a::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-docs);
+  vertical-align: middle;
+}
+
+.docs div.category-tabs ul li a {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--navbar-font-color);
+  white-space: nowrap;
+}
+
+.docs div.category-tabs ul li.is-active {
+  color: var(--color-docs);
+}
+
+.docs div.category-tabs ul li.is-active a {
+  color: inherit;
+}
+
+/* Same hover as the left nav in light mode; in dark mode its teal tint is too
+   faint on the navbar, so use a lighter solid neutral there. */
+.docs div.category-tabs ul li a:hover {
+  background-color: light-dark(var(--theme-light-color-primary-hover-weak), var(--theme-dark-color-neutral-bg-strong));
+}
+
+.docs .doc {
+  padding-top: 0;
+}
+
+.docs .toolbar {
+  position: relative;
+  top: unset;
+  background: var(--toolbar-background);
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--toolbar-font-size);
+  display: flex;
+  height: auto;
+}
+
+.docs .toolbar-wrapper {
+  display: flex;
+  padding: 2rem 3rem;
+}
+
+.docs .breadcrumbs {
+  font-size: var(--breadcrumbs-font-size);
+  margin: var(--doc-margin--desktop);
+  padding: 1rem 1rem 0;
+  max-width: 54.44444rem;
+  max-width: var(--doc-max-width--desktop);
+}
+
+.docs .nav {
+  margin-top: 0;
+}
+
+.docs .nav-menu {
+  flex-grow: 0;
+  padding: 1rem 0;
+}
+
+.docs .nav-menu > .nav-list {
+  margin-top: 0;
+}
+
+.docs .page-header {
+  padding: 0;
+}
+
+.docs .breadcrumbs ul {
+  margin: 0;
+  padding: 1rem 0;
+}
+
+.docs .breadcrumbs ul a {
+  text-decoration: none;
+}
+
+/* the raise an issue link looks like a breadcrumb, on the same line as them */
+.docs .edit-this-page {
+  align-self: flex-start;
+  font-size: var(--breadcrumbs-font-size);
+  line-height: var(--nav-line-height);
+  padding-top: 2rem;
+}
+
+.docs .toolbar .edit-this-page a {
+  color: var(--link-font-color);
+  text-decoration: none;
+}
+
+.docs h1 {
+  margin: 0;
+  /* flex: 0 0 100%; */
+}
+
+body.docs .header-label-container > div.labels.wrapped {
+  margin-bottom: 1rem;
+}
+
+body.docs main > .content {
+  margin-top: 0;
+}
+
+.docs .page-header > div {
+  margin: 0;
+}
+
+.docs .page-header > div.labels {
+  margin: 1rem  0;
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+  line-height: var(--doc-line-height);
+}
+
+.docs .page-header > div.selectors {
+  padding: 0.75rem 0;
+}
+
+.docs .page-header .nav-panel-versions {
+  padding: 0;
+  margin: 0;
+}
+
+.docs .nav-panel-versions .dropdown-styles {
+  font-size: var(--typography-body-small-font-size);
+  padding: 0.25rem 1.5rem 0.25rem 0.5rem;
+}
+
+/* tab overview pages: no breadcrumbs, but the title sits where it does on other pages */
+.docs .toolbar.is-tab-overview .breadcrumbs,
+.docs.hub .toolbar .breadcrumbs {
+  visibility: hidden;
+}
+
+.docs .page-header.is-tab-overview h1.page {
+  font-weight: var(--body-font-weight-semibold);
+}
+
+/* tab overview pages: lighter cards in light mode, dark mode unchanged */
+.docs .page-header.is-tab-overview ~ .sect1.cards .sectionbody > div.sect2 {
+  background-color: light-dark(var(--palette-neutral-12-5), var(--theme-dark-color-neutral-bg-default));
+}
+
+.docs .page-header.is-tab-overview ~ .sect1.cards .sect2 .paragraph.link {
+  padding-top: 0.5rem;
+}
+
+/* breadcrumbs: chevron separators, and the parent page stands out */
+.docs:not(.kb) .breadcrumbs li {
+  display: flex;
+  align-items: center;
+}
+
+.docs:not(.kb) .breadcrumbs li::after {
+  content: '';
+  width: 0.35em;
+  height: 0.35em;
+  margin: 0 0.75em 0 0.6em;
+  padding: 0;
+  border: solid var(--toolbar-muted-color);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+.docs:not(.kb) .breadcrumbs li:last-of-type::after {
+  content: none;
+}
+
+.docs:not(.kb) .breadcrumbs li:last-of-type {
+  font-weight: var(--body-font-weight-semibold);
+}
+
+/* one row for the breadcrumbs and 'Raise an issue', as wide as the article text */
+@media screen and (min-width: 64rem) {
+  .docs:not(.kb) .toolbar {
+    align-items: center;
+    gap: 1rem;
+    margin: 0 3rem;
+    max-width: calc(var(--doc-max-width--desktop) - 2rem);
+    padding: 2rem 0 0.75rem;
+  }
+
+  .docs:not(.kb) .breadcrumbs {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .docs:not(.kb) .breadcrumbs ul {
+    padding: 0;
+  }
+
+  .docs:not(.kb) .edit-this-page {
+    align-self: center;
+    margin-left: auto;
+    padding: 0;
+    white-space: nowrap;
+  }
+}
+
+/* leave room for the contents column, so the row ends where the article text does.
+   248px: the 220px .toc-menu, its 0.75rem margin and the column's 1rem padding */
+@media screen and (min-width: 64rem) {
+  .docs:not(.kb, .cheat-sheet) main:has(> .content > aside.toc.sidebar) > .toolbar {
+    margin-right: calc(3rem + 248px);
+  }
+}
+
+/* the version selector looks like the section menu that replaces the header tabs (header.css) */
+.docs:not(.cheat-sheet) .page-header .version-dropdown {
+  width: max-content;
+}
+
+.docs:not(.cheat-sheet) .page-header .nav-panel-versions .version-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 32px;
+  padding: 0 12px;
+  background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
+  border: 1px solid light-dark(var(--theme-light-color-neutral-border-strong), var(--theme-dark-color-neutral-border-strong));
+  border-radius: 8px;
+  color: var(--color-docs);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--body-font-weight-semibold);
+}
+
+.docs:not(.cheat-sheet) .page-header .version-dropdown-trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* down while the list is closed, up while it is open */
+.docs:not(.cheat-sheet) .page-header .version-dropdown-trigger::after {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: currentColor;
+  -webkit-mask: url(../img/chevron.svg) no-repeat center / contain;
+  mask: url(../img/chevron.svg) no-repeat center / contain;
+}
+
+.docs:not(.cheat-sheet) .page-header .version-dropdown.is-active .version-dropdown-trigger::after {
+  transform: rotate(180deg);
+}
+
+/* open, the button is the top of the box and the list is the rest of it */
+.docs:not(.cheat-sheet) .page-header .version-dropdown.is-active .version-dropdown-trigger {
+  border-bottom-color: transparent;
+  border-radius: 8px 8px 0 0;
+}
+
+.docs:not(.cheat-sheet) .page-header .version-dropdown .version-dropdown-list {
+  top: 100%;
+  margin: -1px 0 0;
+  padding: 0.5rem;
+  min-width: 100%;
+  width: max-content;
+  background: light-dark(var(--theme-light-color-neutral-bg-weak), var(--theme-dark-color-neutral-bg-weak));
+  border: 1px solid light-dark(var(--theme-light-color-neutral-border-strong), var(--theme-dark-color-neutral-border-strong));
+  border-top-color: light-dark(var(--theme-light-color-neutral-border-weak), var(--theme-dark-color-neutral-border-weak));
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 16px rgba(10, 10, 10, 0.15); /* as the section menu */
+}
+
+.docs:not(.cheat-sheet) .page-header .version-selector {
+  font-size: var(--typography-body-small-font-size);
+  border-radius: 8px;
+}
+
+/* page feedback: the basic section, for when the chatbot script doesn't draw one */
+.docs-feedback-fallback {
+  margin-top: 1.5rem;
+}
+
+.docs-feedback-fallback p {
+  margin: 0 0 0.75rem;
+  font-size: var(--typography-title-5-font-size);
+  font-weight: var(--weight-semibold);
+}
+
+.toc .toc-menu .docs-feedback-fallback a,
+.content > #docs_feedback .docs-feedback-fallback a {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.83333rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--default-border-color);
+  border-radius: 0.25rem;
+}
+
+/* the GitHub mark, in the colour of the text, as in the chatbot's section */
+.docs-feedback-fallback a[href^="https://github.com/"]::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.125em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* below the article: when the contents column is turned off, or the screen is too
+   narrow for it. Lined up with the article's text */
+.content > #docs_feedback,
+.content > .docs-feedback-fallback {
+  margin: var(--doc-margin);
+  max-width: var(--doc-max-width);
+  padding: 0 1rem 2rem;
+}
+
+.content > #docs_feedback > *,
+.content > .docs-feedback-fallback > * {
+  max-width: 24rem;
+}
+
+.content > .docs-feedback-fallback a {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.83333rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--default-border-color);
+  border-radius: 0.25rem;
+}
+
+/* the copy below the article gives way to the chatbot's section, and to the tag
+   when that has moved there */
+.docs:has(.page-feedback) .content > .docs-feedback-fallback,
+.content:has(> #docs_feedback) > .docs-feedback-fallback {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .content:has(> aside.toc.sidebar) > .docs-feedback-fallback {
+    display: none;
+  }
+}
+
+/* one issue link at a time: hide the toolbar's while a feedback section has one */
+.docs:has(.page-feedback-issue) .toolbar .edit-this-page,
+.docs:has(.content > #docs_feedback .docs-feedback-fallback) .toolbar .edit-this-page {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .docs:has(aside.toc.sidebar .docs-feedback-fallback) .toolbar .edit-this-page {
+    display: none;
+  }
+}
