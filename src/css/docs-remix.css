@@ -184,7 +184,8 @@ body.docs main > .content {
 }
 
 /* tab overview pages: no breadcrumbs, but the title sits where it does on other pages */
-.docs .toolbar.is-tab-overview .breadcrumbs {
+.docs .toolbar.is-tab-overview .breadcrumbs,
+.docs.hub .toolbar .breadcrumbs {
   visibility: hidden;
 }
 
