@@ -1,8 +1,9 @@
-{{!-- hidden for private origins and for tab overview pages (a bare :page-tab-overview: is '') --}}
-{{#unless (or page.attributes.origin-private page.attributes.tab-overview (eq page.attributes.tab-overview ''))}}
+{{!-- hidden for private origins, hub pages and tab overview pages (a bare :page-tab-overview: is '') --}}
+{{#unless (or page.attributes.origin-private page.attributes.tab-overview (eq page.attributes.tab-overview '') (eq (or page.attributes.role page.role) 'hub'))}}
   {{#if (and page.fileUri (not env.CI))}}
     <div class="edit-this-page"><a href="{{page.fileUri}}">Edit this Page</a></div>
   {{else if (and page.editUrl (or env.FORCE_SHOW_EDIT_PAGE_LINK (not page.origin.private)))}}
+    {{!-- CSS hides this while the feedback section has its own link (see docs-remix.css) --}}
     {{#with (edit-url-text page)}}
     <div class="edit-this-page"><a href="{{{this.url}}}">{{{this.text}}}</a></div>
     {{/with}}

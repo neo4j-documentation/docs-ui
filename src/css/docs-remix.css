@@ -184,7 +184,8 @@ body.docs main > .content {
 }
 
 /* tab overview pages: no breadcrumbs, but the title sits where it does on other pages */
-.docs .toolbar.is-tab-overview .breadcrumbs {
+.docs .toolbar.is-tab-overview .breadcrumbs,
+.docs.hub .toolbar .breadcrumbs {
   visibility: hidden;
 }
 
@@ -325,4 +326,89 @@ body.docs main > .content {
 .docs:not(.cheat-sheet) .page-header .version-selector {
   font-size: var(--typography-body-small-font-size);
   border-radius: 8px;
+}
+
+/* page feedback: the basic section, for when the chatbot script doesn't draw one */
+.docs-feedback-fallback {
+  margin-top: 1.5rem;
+}
+
+.docs-feedback-fallback p {
+  margin: 0 0 0.75rem;
+  font-size: var(--typography-title-5-font-size);
+  font-weight: var(--weight-semibold);
+}
+
+.toc .toc-menu .docs-feedback-fallback a,
+.content > #docs_feedback .docs-feedback-fallback a {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.83333rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--default-border-color);
+  border-radius: 0.25rem;
+}
+
+/* the GitHub mark, in the colour of the text, as in the chatbot's section */
+.docs-feedback-fallback a[href^="https://github.com/"]::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.125em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* below the article: when the contents column is turned off, or the screen is too
+   narrow for it. Lined up with the article's text */
+.content > #docs_feedback,
+.content > .docs-feedback-fallback {
+  margin: var(--doc-margin);
+  max-width: var(--doc-max-width);
+  padding: 0 1rem 2rem;
+}
+
+.content > #docs_feedback > *,
+.content > .docs-feedback-fallback > * {
+  max-width: 24rem;
+}
+
+.content > .docs-feedback-fallback a {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.83333rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--default-border-color);
+  border-radius: 0.25rem;
+}
+
+/* the copy below the article gives way to the chatbot's section, and to the tag
+   when that has moved there */
+.docs:has(.page-feedback) .content > .docs-feedback-fallback,
+.content:has(> #docs_feedback) > .docs-feedback-fallback {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .content:has(> aside.toc.sidebar) > .docs-feedback-fallback {
+    display: none;
+  }
+}
+
+/* one issue link at a time: hide the toolbar's while a feedback section has one */
+.docs:has(.page-feedback-issue) .toolbar .edit-this-page,
+.docs:has(.content > #docs_feedback .docs-feedback-fallback) .toolbar .edit-this-page {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .docs:has(aside.toc.sidebar .docs-feedback-fallback) .toolbar .edit-this-page {
+    display: none;
+  }
 }
