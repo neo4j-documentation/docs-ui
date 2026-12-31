@@ -327,3 +327,76 @@ body.docs main > .content {
   font-size: var(--typography-body-small-font-size);
   border-radius: 8px;
 }
+
+/* page feedback: the basic section, for when the chatbot script doesn't draw one */
+.docs-feedback-fallback {
+  margin-top: 1.5rem;
+}
+
+.docs-feedback-fallback p {
+  margin: 0 0 0.75rem;
+  font-size: var(--typography-title-5-font-size);
+  font-weight: var(--weight-semibold);
+}
+
+.toc .toc-menu .docs-feedback-fallback a,
+.content > #docs_feedback .docs-feedback-fallback a {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.83333rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--default-border-color);
+  border-radius: 0.25rem;
+}
+
+/* below the article: when the contents column is turned off, or the screen is too
+   narrow for it. Lined up with the article's text */
+.content > #docs_feedback,
+.content > .docs-feedback-fallback {
+  margin: var(--doc-margin);
+  max-width: var(--doc-max-width);
+  padding: 0 1rem 2rem;
+}
+
+.content > #docs_feedback > *,
+.content > .docs-feedback-fallback > * {
+  max-width: 24rem;
+}
+
+.content > .docs-feedback-fallback a {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.83333rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--default-border-color);
+  border-radius: 0.25rem;
+}
+
+/* the copy below the article gives way to the chatbot's section, and to the tag
+   when that has moved there */
+.docs:has(.page-feedback) .content > .docs-feedback-fallback,
+.content:has(> #docs_feedback) > .docs-feedback-fallback {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .content:has(> aside.toc.sidebar) > .docs-feedback-fallback {
+    display: none;
+  }
+}
+
+/* one issue link at a time: hide the toolbar's while a feedback section has one */
+.docs:has(.page-feedback-issue) .toolbar .edit-this-page,
+.docs:has(.content > #docs_feedback .docs-feedback-fallback) .toolbar .edit-this-page {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .docs:has(aside.toc.sidebar .docs-feedback-fallback) .toolbar .edit-this-page {
+    display: none;
+  }
+}

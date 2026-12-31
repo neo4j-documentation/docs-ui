@@ -2,6 +2,8 @@
   {{> toolbar}}
   <div class="content">
     {{> article}}
+    {{!-- for screens too narrow for the contents column --}}
+    {{> docs-feedback-fallback}}
     {{!-- {{> theme}} --}}
     {{> toc}}
   </div>
