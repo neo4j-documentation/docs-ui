@@ -32,9 +32,18 @@
   var sidebar = document.querySelector('aside.toc.sidebar')
 
   if (!sidebar) return
-  if (document.querySelector('body.-toc')) return sidebar.parentNode.removeChild(sidebar)
+
+  // The chatbot script puts the page feedback section in #docs_feedback. A page
+  // whose Contents column is turned off keeps the tag, at the end of the content.
+  function removeSidebar () {
+    var feedback = sidebar.querySelector('#docs_feedback')
+    var article = document.querySelector('article.doc')
+    if (feedback && article) article.parentNode.appendChild(feedback)
+    sidebar.parentNode.removeChild(sidebar)
+  }
+  if (document.querySelector('body.-toc')) return removeSidebar()
   var levels = parseInt(sidebar.dataset.levels || 2)
-  if (levels < 0) return sidebar.parentNode.removeChild(sidebar) // remove the sidebar if :page-toclevels: -1
+  if (levels < 0) return removeSidebar() // remove the sidebar if :page-toclevels: -1
 
   var article = document.querySelector('article.doc')
   var selectors = document.querySelector('.nav-container .selectors')
@@ -45,10 +54,10 @@
   if (!menu) (menu = document.createElement('div')).className = 'toc-menu-placeholder'
   var ad = document.querySelector('.toc-ad')
 
-  // display an ad or nothing if there are no headings
+  // with no headings, the column is still there for feedback and the ad
   if (!(headings.length)) {
-    if (!ad) return sidebar.parentNode.removeChild(sidebar) // remove sidebar if there is no ad
-    return menu.parentNode.removeChild(menu) // remove toc menu if there are no headings but still display ad
+    if (!ad && !sidebar.querySelector('#docs_feedback')) return removeSidebar()
+    return menu.parentNode.removeChild(menu)
   }
 
   var lastActiveFragment
