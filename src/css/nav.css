@@ -528,6 +528,14 @@ html.is-clipped--nav {
   color: var(--neutral-55);
 }
 
+/* An unlinked title written in bold (`* *Nav title*`) looks the same as one
+   written without it. */
+.nav-menu .nav-item .nav-text > strong:only-child {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 .nav-item > .nav-item-toggle::after {
   content: "";
   position: absolute;
